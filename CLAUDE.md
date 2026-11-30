@@ -475,6 +475,8 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 
 미확인: Research 하위 내용, Group Member의 Graduate/Undergraduate/Alumni 페이지, Facility 하단 장비, Publication 이전 연도.
 
+**기존 사이트 파일 덤프(2026-11-30, 사용자 제공)**: 옛 사이트 서버 계정 폴더를 그대로 받은 것. 위치 `D:\fsb_past_data\fsb\fsb\public\`(로컬 전용, 저장소 밖 — git 에 넣지 않음). 구성: `research/`(6개 분야 페이지 biomarker·imaging·lipidomics·nitration·ptm·system), `member/`(교수·대학원생·학부생·졸업생 페이지 + 구성원 사진 약 240장), `facility/`(장비 페이지 + 장비 사진 17장), `publication/publication.htm`(옛 논문 목록), `aboutus/`, `photo/`(포스터 3장), 프레임 파일(index·header·left·right·footer.htm). 대부분 EUC-KR(`publication.htm` 만 UTF-8), 파일별 `<meta charset>` 확인 후 읽기. 위 "미확인" 항목은 이 덤프로 확인 가능. R7(실사이트 크롤링 금지)은 그대로이며 이 덤프는 `inbox/` 와 같은 사용자 제공 자료로 취급. 사용 규칙: 여기서 가져온 내용은 `source: 기존 사이트 덤프 2026-11-30`·`status: draft`, 구성원 사진·정보는 R5(본인 동의 후), 장비·기타 사진은 R6(제조사 이미지 가능성 확인). 무시: `webfilter-front/`(웹필터 플러그인), 상위 `member/`(중복), `.bash*`·`.emacs`, `*.bak`.
+
 ---
 
 ## 12. 미해결 질문 (Claude Code가 갱신)
@@ -552,3 +554,4 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 - 2026-11-26 rev.23: Members 카드 줄 정리(사용자 요청). `MemberCard.astro` — 연구 분야 줄 bold(700, ink; PI·일반·Alumni 공통, `**…**` 처리 유지), 모든 줄 line-height 1.5·줄 사이 6px, 세로 카드는 부모 격자 subgrid 6행에 줄을 고정(미지원 시 분야 줄 min-height 2줄), 글 묶음은 `display: contents`. `MembersView` `.member-grid` row-gap 6px. §5.6 한 줄.
 - 2026-11-26 rev.24: Members 사진 자리 확인(사용자 요청). `MemberCard.astro` — 사진 자리를 항상 그리고 사진이 없으면 `--tint` 타일에 이니셜(mono, `aria-hidden`); rev.8의 compact 카드 "사진 없으면 칸 생략" 규칙 제거. 가짜 구성원 3명(phd·ms·undergrad, 사진 없음)으로 ko·en Members 페이지의 사진 자리·분야 bold·줄 정렬을 확인한 뒤 삭제(커밋 안 함). `docs/MAINTAINING.md` 3.2에 사진 안내가 이미 있어 그대로 둠. §5.6 한 줄.
 - 2026-11-26 rev.25: Home 구성 변경(D33, 사용자 요청). `HomeView.astro` 재구성 — Selected papers(`PubList` 읽기 전용, `HOME_SELECTED_MAX`·`sortByYearIf`), People(PI 가로 카드 + 현재 구성원 4명 + 전체 보기), Join 밴드 모집 구분(`JoinBand` `items`, `[TODO]` Q5), Contact 요약(`ContactInfo.astro` 신설 — `ContactView`에서 주소·지도 블록을 옮김, 정규화한 dist 비교로 Contact 페이지 보이는 내용 동일 확인). Research 행에 키워드 한 줄(`ResearchCard` `showTags`, 홈만). News 4:8. i18n `home.*` 6개 추가. §3 D33, §5.1 갱신. 가짜 구성원 3명으로 확인 후 삭제.
+- 2026-11-30 rev.26: 작업 폴더를 `D:\fsb_hompage` 로 이동(C: 바탕화면 복사본은 동일함을 확인한 뒤 휴지통으로). 기존 사이트 서버 파일 덤프(`D:\fsb_past_data`, 사용자 제공, 로컬 전용)를 참고 자료로 등록(§11). 코드·콘텐츠 변경 없음.
