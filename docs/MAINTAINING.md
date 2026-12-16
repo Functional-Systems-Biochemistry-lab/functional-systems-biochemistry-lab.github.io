@@ -63,7 +63,7 @@ src/assets/                  그림·사진 (research/, members/, facility/, gal
   photo: members/hong-gildong.webp   # 없으면 null
   email: null         # 본인이 공개에 동의한 경우만
   current_position: null
-  aliases: ["Hong GD", "Hong G"]
+  aliases: ["Hong, Gildong", "Hong GD"]   # 논문 저자 표기와 맞춰서 적기(아래 설명)
   consent: true       # 본인 동의가 없으면 false → 사이트에 나오지 않음
   status: draft
   source: 본인 제공 2026-03
@@ -71,6 +71,7 @@ src/assets/                  그림·사진 (research/, members/, facility/, gal
   ```
 - 졸업: 그 사람 파일에서 `role: alumni` 로 바꾸고 `left` 에 졸업 시점을 적습니다(`2026-02` 처럼 연월, 또는 `2026` 처럼 연도만). 졸업 시점의 최종 학위는 `degree`(예: `M.S.`, `Ph.D.`, `Post Doc.`)에, 동의했다면 현재 소속은 `current_position` 에 적습니다.
 - 졸업생 여러 명을 엑셀로 정리했다면 `inbox/members/` 에 넣고 "졸업생 반영해줘"라고 요청하면 됩니다(파일 이름은 `성-이름.md`, 예: `Park-jungok.md`).
+- `aliases`: 논문 목록에서 이 사람 이름을 굵게 보이게 하는 표기입니다. `성, 이름`(예: `Hong, Gildong`)은 띄어쓰기·하이픈이 달라도 모두 잡히고 안전합니다. `성 이니셜`(예: `Hong GD`)은 같은 이니셜을 쓰는 다른 저자까지 굵어질 수 있으니, `data/publications.bib` 에서 같은 성·이니셜의 다른 저자가 없을 때만 넣으세요. 모르겠으면 "aliases 점검해줘"라고 요청하면 논문 저자 표기와 대조해 줍니다.
 - 사진: 정사각형, 800px 이하, WebP 권장. `src/assets/members/` 에 넣습니다.
 - **개인 전화번호, 학번, 집 주소는 절대 올리지 않습니다.**
 

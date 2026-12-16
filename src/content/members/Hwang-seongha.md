@@ -9,7 +9,7 @@ topic_en: Proteomics, Mass spectrometry
 topic_ko: 단백질체학, 질량 분석기
 photo: null
 email: sunghajjang2@khu.ac.kr
-aliases: ["Hwang SH"]
+aliases: ["Hwang SH", "Hwang, Seongha"]
 consent: true
 status: draft
 source: 본인 제공 2026-11
