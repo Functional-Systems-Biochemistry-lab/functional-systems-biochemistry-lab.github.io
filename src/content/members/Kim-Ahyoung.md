@@ -1,6 +1,6 @@
 ---
-id: Kim-Ayoung
-name_en: Ayoung Kim
+id: Kim-Ahyoung
+name_en: Ahyoung Kim
 name_ko: 김아영
 role: undergrad
 since: 2025-06

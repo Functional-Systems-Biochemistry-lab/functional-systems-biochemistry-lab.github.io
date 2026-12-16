@@ -47,7 +47,12 @@ const members = defineCollection({
     name_ko: z.string().min(1),
     role: z.enum(['pi', 'postdoc', 'phd', 'ms', 'undergrad', 'alumni']),
     since: z.string().regex(/^\d{4}-\d{2}$/).nullable().optional(),
-    left: z.string().regex(/^\d{4}-\d{2}$/).nullable().optional(),
+    // 졸업·퇴실 시점: 연도(2020) 또는 연월(2020-02). 연도만 알 때 월을 지어내지 않기 위해 둘 다 허용. 숫자로 적어도 문자열로 바꿔 받음
+    left: z.coerce
+      .string()
+      .regex(/^\d{4}(-\d{2})?$/, 'left 는 2020 또는 2020-02 형식이어야 합니다.')
+      .nullable()
+      .optional(),
     degree: z.string().nullable().optional(), // alumni: 취득 학위 (예: Ph.D., M.S.)
     topic_en: z.string().nullable().optional(),
     topic_ko: z.string().nullable().optional(),

@@ -97,6 +97,7 @@
 | D31 | Contact 문의 폼: Web3Forms(무료, 월 250건)로 전송. `site.yml` `contact.form_key`(access key)가 실제 값일 때만 폼을 그리고, `[TODO…]`·빈 값이면 연락처만 표시. 받는 이메일 주소는 Web3Forms 쪽에만 보관(코드·site.yml·CLAUDE.md에 쓰지 않음). 필드 `first_name`·`last_name`·`email`(필수)·`subject`·`message`(필수) + 개인정보 동의 체크(필수) + 숨김 `botcheck`. 클라이언트 JS가 JSON POST(제목 앞 "[FSB Lab] ", 비면 "(제목 없음)"), 보내는 동안 버튼 잠금, 성공 시 폼 초기화, 결과는 `role="status"` 한 줄. JS 없으면 기본 form POST | 확정 | 사용자 요청(2026-11-26). 폼 활성화(키 입력)는 교수님 확인 후(R9). 외부 전송이므로 §7.6의 예외 — 폼 아래 안내문(수집 항목·목적·외부 서비스; 보유 기간은 Q16)에 명시. 디자인은 D28 톤(라벨 위, 밑줄 입력, 직사각 버튼). 구현 `src/views/ContactView.astro`, i18n `contact.form_*` |
 | D32 | 개인정보 처리 안내 페이지 `/privacy`(한/영): 문의 폼이 이름·이메일을 받으므로 신설. 구성 ① 수집 항목 ② 이용 목적 ③ 보유·이용 기간 ④ 외부 폼 서비스(Web3Forms) 경유 ⑤ 열람·정정·삭제 요청(대표 이메일) ⑥ 쿠키·방문 통계 ⑦ 시행일. 헤더 메뉴에는 넣지 않고 푸터 링크(`site.yml` `nav.footer`, i18n `nav.privacy`)만. 본문은 `pages/{en,ko}/privacy.md`(prose, 박스 없음). 문의 폼의 동의 문구·안내문에서 링크 | 확정 | 사용자 요청(2026-11-26). 미확정(보유 기간·책임자·시행일·국외 이전 고지 여부)은 `[TODO]`(Q17). ⑥은 코드 점검 결과(`src`·`public`에 cookie·localStorage·sessionStorage·분석 스크립트·외부 스크립트 없음) 기준 — 단 Contact 의 구글 지도 iframe(D27)은 Google 서버에서 불러오므로 Google 이 쿠키를 설정할 수 있다고 함께 적음. Markdown 에서 `site.yml` 값을 쓰는 표식 `{{site.contact.email}}`(remark 플러그인 `src/lib/remark-site-vars.mjs`, TODO 값이면 `[TODO: site.yml …]` 표식) 도입. 구현 `src/views/PrivacyView.astro`, `routes.ts` `privacy` |
 | D33 | Home 구성: 참고 이미지(다른 연구실 데모 홈)의 섹션 구성 채택, 스타일은 B 규칙(D28) 유지. 순서 Hero → About → Research(번호 행 + 키워드 한 줄) → News(4:8) → Selected papers(`selected` 최신 `HOME_SELECTED_MAX`=5편, PubList 읽기 전용, 5:7) → People(제목 위 전폭, PI 가로 카드 + 현재 구성원 최대 4명 + 전체 보기) → Join Us 밴드(왼쪽 글, 오른쪽 모집 구분 2줄 + 금색 버튼) → Contact 요약(연락처 5 : 지도 7, `ContactInfo.astro` 공용, 문의하기 링크). 섹션 불투명 배경 없음(밴드만 예외), 860px 이하 1열 | 확정 | 사용자 요청(2026-11-26). 모집 구분의 한 줄 설명은 Q5 확정 전이라 `[TODO]`. Contact 블록은 `ContactInfo.astro`로 빼서 Contact 페이지와 공용(페이지 보이는 내용 동일 확인). 구현 `HomeView.astro`, `JoinBand.astro`(`items`), `ResearchCard.astro`(`showTags`), `src/lib/publications.ts`(`HOME_SELECTED_MAX`, `sortByYearIf`), i18n `home.pubs_label/people_all/join_grad/join_intern/join_todo/contact_link` |
+| D34 | 졸업생 반영: 사용자 제공 엑셀(`inbox/members/alumni.xlsx`)로 `role: alumni` 44명 파일 생성. ① 파일명 `Surname-given`(성 + 이름 붙여 쓰기, 예 `Park-jungok`), `id` 는 파일명과 같아야 함(`check.mjs`) ② `left` 는 연도(`2019`) 또는 연월(`2019-02`) 허용 — 연도만 아는 자료에서 월을 지어내지 않기 위함, 숫자로 적어도 문자열로 받음(`src/content.config.ts`) ③ `degree` 는 졸업 시점의 최종 학위(`M.S.`·`Ph.D.`·`Post Doc.`, 옛 사이트의 "Graduated in 연도 (학위)"와 같은 뜻), 연구교수는 `degree: Research Professor`·`left: null` ④ `current_position` 은 엑셀의 현재 소속 그대로 ⑤ `aliases: []` — 논문 저자 굵게 표시는 하지 않음(흔한 이름·이니셜이 겹쳐 외부 저자가 잘못 굵어질 수 있음) ⑥ 사진 없음(이니셜 타일) ⑦ 현재 구성원(박사후연구원 오재원)은 졸업생에서 제외 | 제안 | 사용자 요청(2026-12-16). `consent: true` 는 "옛 사이트에 공개돼 있던 정보 기반이라 게시 가능"이라는 사용자 확인에 따름(각 파일 `source` 에 기록). 2024년 이후 졸업생의 현재 소속은 옛 사이트에 없던 정보. 졸업생 카드는 현재 구성원과 같은 `MemberCard` 를 써서 구역이 길어짐. 구현 `src/content/members/*.md`, `src/content.config.ts` |
 
 ---
 
@@ -307,7 +308,8 @@ name_en: Gildong Hong
 name_ko: 홍길동
 role: phd          # pi | postdoc | phd | ms | undergrad | alumni
 since: 2024-03
-left: null         # alumni는 졸업·퇴실 연월
+left: null         # alumni는 졸업·퇴실 연월(2026-02) 또는 연도(2026)
+degree: null       # alumni는 졸업 시점 최종 학위 (M.S., Ph.D., Post Doc.)
 topic_en: ...
 topic_ko: ...
 photo: <src/assets 기준 경로>
@@ -488,7 +490,7 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 | Q3 | Facility 현재 보유 장비 목록 | Facility | 14종 draft 표기(기존 3종 + 사용자 패치 11종, 2026-11-26). 각 항목에 `[TODO: 현재 보유·운용 확인]` | 열림 |
 | Q4 | 교수님 약력·연락처·수상(D7) | Faculty | `[TODO]` 자리 | 열림 |
 | Q5 | Join Us: 모집 구분, 지원 방법, 인건비 안내 범위, 인턴 조건, 수신 이메일 | Join Us | `상시 모집, 문의 환영` draft | 열림 |
-| Q6 | Alumni 공개 동의 | Members | 공개하지 않음 | 열림 |
+| Q6 | Alumni 공개 동의 | Members | 공개하지 않음 | 닫힘(2026-12-16): 사용자가 "옛 사이트에 공개돼 있던 정보 기반이라 게시 가능"으로 결정, 졸업생 44명 반영(`consent: true`, `source` 에 근거 기록). 2024년 이후 졸업생의 현재 소속은 옛 사이트에 없던 정보 |
 | Q7 | Research 6개의 대표 그림, 논문 그림, 소개문 | Research | 일러스트 placeholder | 열림 |
 | Q8 | 2024~2026 논문 목록 | Publications | – | 닫힘(2026-11-26): 사용자 제공 `publications.bib` 191편(2010~2026) 반영. `impactfactor`는 JCR 2025 학술지 값으로 통일, `selected` 8편 지정(사용자 제공 bib, 2026-11-26). `keywords`(Research slug)는 초안이라 사용자 확인 필요(pubs:check 경고 93건) |
 | Q9 | GitHub 계정/조직명(주소) | 배포 | – | 닫힘(2026-11-25): Organization `Functional-Systems-Biochemistry-lab`, 저장소 `functional-systems-biochemistry-lab.github.io` |
@@ -517,7 +519,7 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 | Research 목록 + 상세 ×6 | 1 | 초안 | 초안 | 초안 | Q7 (대표 결과·그림) |
 | Facility | 1 | 초안 | 초안 | 초안 | Q3 (14종 draft, 현재 보유·운용 여부 확인) |
 | Publications | 1 | 초안 | – | 초안 | 191편 반영(Q8 닫힘). IF 는 JCR 2025 로 확정, keywords 초안은 사용자 확인 대기 |
-| Members | 1 | 골격 | 골격 | 골격 | Q6, Q15 |
+| Members | 1 | 초안 | 초안 | 초안 | Q15(현재 구성원 명단 확인·사진). 졸업생 44명·박사후연구원 1명 draft(2026-12-16) |
 | Join Us | 1 | 초안 | 초안 | 초안 | Q5 |
 | Contact | 1 | 초안 | 초안 | 초안 | Q11, Q16(문의 폼 키·안내문) |
 | Privacy | 1 | 초안 | 초안 | 초안 | Q17(보유 기간·책임자·시행일·국외 이전 고지) |
@@ -555,3 +557,4 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 - 2026-11-26 rev.24: Members 사진 자리 확인(사용자 요청). `MemberCard.astro` — 사진 자리를 항상 그리고 사진이 없으면 `--tint` 타일에 이니셜(mono, `aria-hidden`); rev.8의 compact 카드 "사진 없으면 칸 생략" 규칙 제거. 가짜 구성원 3명(phd·ms·undergrad, 사진 없음)으로 ko·en Members 페이지의 사진 자리·분야 bold·줄 정렬을 확인한 뒤 삭제(커밋 안 함). `docs/MAINTAINING.md` 3.2에 사진 안내가 이미 있어 그대로 둠. §5.6 한 줄.
 - 2026-11-26 rev.25: Home 구성 변경(D33, 사용자 요청). `HomeView.astro` 재구성 — Selected papers(`PubList` 읽기 전용, `HOME_SELECTED_MAX`·`sortByYearIf`), People(PI 가로 카드 + 현재 구성원 4명 + 전체 보기), Join 밴드 모집 구분(`JoinBand` `items`, `[TODO]` Q5), Contact 요약(`ContactInfo.astro` 신설 — `ContactView`에서 주소·지도 블록을 옮김, 정규화한 dist 비교로 Contact 페이지 보이는 내용 동일 확인). Research 행에 키워드 한 줄(`ResearchCard` `showTags`, 홈만). News 4:8. i18n `home.*` 6개 추가. §3 D33, §5.1 갱신. 가짜 구성원 3명으로 확인 후 삭제.
 - 2026-11-30 rev.26: 작업 폴더를 `D:\fsb_hompage` 로 이동(C: 바탕화면 복사본은 동일함을 확인한 뒤 휴지통으로). 기존 사이트 서버 파일 덤프(`D:\fsb_past_data`, 사용자 제공, 로컬 전용)를 참고 자료로 등록(§11). 코드·콘텐츠 변경 없음.
+- 2026-12-16 rev.27: 졸업생 44명 반영(D34, 사용자 요청). 사용자 제공 엑셀 `inbox/members/alumni.xlsx`(옛 사이트 공개 정보 기반) → `src/content/members/<Surname-given>.md`(`role: alumni`, `left` 연도, `degree` 졸업 시점 최종 학위, `current_position`, `aliases: []`). `left` 를 연도만으로도 받도록 `src/content.config.ts` 수정(`z.coerce.string()` + `^\d{4}(-\d{2})?$`). 사용자가 직접 한 구성원 추가(`Oh-jaewon.md`)와 이름 철자 수정(`Kim-Ayoung.md` → `Kim-Ahyoung.md`)을 확인하고, `Oh-jaewon.md` 의 `role: Ph.D`(스키마 위반)를 `postdoc` 으로, `id` 를 파일명과 같게 고침. 오재원은 옛 사이트에 박사후연구원(2023~)으로 올라 있어 졸업생에서 제외. 엑셀 영문 이름이 빈 임현지는 옛 사이트 덤프의 "Hyun Ji Lim" 사용. 졸업 연도 불일치 1건(조영은: 옛 사이트 2023, 엑셀 2022 — 엑셀 따름). build 35페이지·check 통과(경고 1: 연구교수 `left` 없음). §3 D34, §6, §12 Q6, §13 Members, `docs/MAINTAINING.md` 3.2 갱신.

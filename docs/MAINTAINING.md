@@ -52,10 +52,10 @@ src/assets/                  그림·사진 (research/, members/, facility/, gal
 - 추가: `src/content/members/` 에 `이름-영문.md` 파일을 만들고 아래처럼 적습니다.
   ```yaml
   ---
-  id: hong-gildong
+  id: hong-gildong    # 파일 이름(hong-gildong.md)과 똑같이
   name_en: Gildong Hong
   name_ko: 홍길동
-  role: ms            # pi | postdoc | phd | ms | undergrad | alumni
+  role: ms            # pi | postdoc | phd | ms | undergrad | alumni 중 하나 (소문자, Ph.D 가 아니라 phd)
   since: 2025-03      # 입학 연월
   left: null
   topic_en: Lipidomics of liver disease
@@ -69,7 +69,8 @@ src/assets/                  그림·사진 (research/, members/, facility/, gal
   source: 본인 제공 2026-03
   ---
   ```
-- 졸업: 그 사람 파일에서 `role: alumni`, `left: 2026-02` 로 바꾸고, 동의했다면 `current_position` 을 적습니다.
+- 졸업: 그 사람 파일에서 `role: alumni` 로 바꾸고 `left` 에 졸업 시점을 적습니다(`2026-02` 처럼 연월, 또는 `2026` 처럼 연도만). 졸업 시점의 최종 학위는 `degree`(예: `M.S.`, `Ph.D.`, `Post Doc.`)에, 동의했다면 현재 소속은 `current_position` 에 적습니다.
+- 졸업생 여러 명을 엑셀로 정리했다면 `inbox/members/` 에 넣고 "졸업생 반영해줘"라고 요청하면 됩니다(파일 이름은 `성-이름.md`, 예: `Park-jungok.md`).
 - 사진: 정사각형, 800px 이하, WebP 권장. `src/assets/members/` 에 넣습니다.
 - **개인 전화번호, 학번, 집 주소는 절대 올리지 않습니다.**
 

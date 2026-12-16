@@ -1,0 +1,13 @@
+---
+id: Park-seungcheol
+name_en: Seung Cheol Park
+name_ko: 박승철
+role: alumni
+left: 2018
+degree: M.S.
+current_position: "SK Biopharmaceuticals"
+aliases: []
+consent: true
+status: draft
+source: "사용자 제공 엑셀 alumni.xlsx 2026-12-16 (옛 사이트 공개 정보 기반이라 게시 가능하다고 사용자 확인)"
+---

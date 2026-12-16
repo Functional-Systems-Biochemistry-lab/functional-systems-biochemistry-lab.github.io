@@ -1,0 +1,13 @@
+---
+id: Seo-minkyeong
+name_en: Min Kyeong Seo
+name_ko: 서민경
+role: alumni
+left: 2020
+degree: M.S.
+current_position: "식품의약품안전처 (Ministry of Food and Drug Safety.)"
+aliases: []
+consent: true
+status: draft
+source: "사용자 제공 엑셀 alumni.xlsx 2026-12-16 (옛 사이트 공개 정보 기반이라 게시 가능하다고 사용자 확인)"
+---
