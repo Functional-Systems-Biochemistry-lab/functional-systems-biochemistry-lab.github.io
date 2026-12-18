@@ -4,7 +4,7 @@ name_en: Do-Young Choi
 name_ko: 최도영
 role: alumni
 left: 2014
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Choi-doyoung.webp
 current_position: "AB SCIEX KOREA"
 aliases: ["Choi, Do-Young", "Choi DY"]

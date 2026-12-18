@@ -4,7 +4,7 @@ name_en: Ji Eun Oh
 name_ko: 오지은
 role: alumni
 left: 2019
-degree: M.S.
+programs: [ms]
 photo: members/Oh-jieun.webp
 current_position: "워터스 (Waters) corp."
 aliases: ["Oh, Ji Eun"]

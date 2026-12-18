@@ -4,7 +4,7 @@ name_en: BitNaRa Han
 name_ko: 한빛나라
 role: alumni
 left: 2021
-degree: Ph.D.
+programs: [phd]
 photo: members/Han-bitnara.webp
 current_position: "지아이이노베이션(GI innovation)"
 aliases: ["Han, BitNaRa"]

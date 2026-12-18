@@ -4,7 +4,7 @@ name_en: Joo-Yong Bang
 name_ko: 방주용
 role: alumni
 left: 2012
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Bang-jooyong.webp
 current_position: "AB SCIEX KOREA"
 aliases: ["Bang, Joo-Yong"]

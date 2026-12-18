@@ -4,7 +4,7 @@ name_en: Hyeong Min Lee
 name_ko: 이형민
 role: alumni
 left: 2023
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Lee-hyeongmin.webp
 current_position: "글라세움(GLACEUM INC)"
 aliases: ["Lee, Hyeong Min"]

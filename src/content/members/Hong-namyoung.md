@@ -4,7 +4,7 @@ name_en: Nam Young Hong
 name_ko: 홍남영
 role: alumni
 left: 2014
-degree: M.S.
+programs: [ms]
 photo: members/Hong-namyoung.webp
 current_position: "삼성 바이오로직스 (Samsung Biologics)"
 aliases: ["Hong, Nam Young", "Hong NY"]

@@ -151,8 +151,13 @@
       "postdoc": "Postdoc",
       "phd": "Ph.D. student",
       "ms": "M.S. student",
-      "undergrad": "Undergraduate intern",
-      "alumni": "Alumni"
+      "undergrad": "Undergraduate intern"
+    },
+    "program": {
+      "ms": "M.S.",
+      "phd": "Ph.D.",
+      "postdoc": "Postdoc",
+      "research_professor": "Research Professor"
     }
   },
   "join": {

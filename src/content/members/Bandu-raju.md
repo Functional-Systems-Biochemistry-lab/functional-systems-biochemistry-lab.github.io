@@ -4,7 +4,7 @@ name_en: Bandu Raju
 name_ko: Bandu Raju
 role: alumni
 left: null
-degree: Research Professor
+programs: [research_professor]
 photo: members/Bandu-raju.webp
 current_position: "Johns Hopkins University"
 aliases: ["Bandu, Raju", "Bandu R"]

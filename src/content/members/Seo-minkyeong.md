@@ -4,7 +4,7 @@ name_en: Min Kyeong Seo
 name_ko: 서민경
 role: alumni
 left: 2020
-degree: M.S.
+programs: [ms]
 photo: members/Seo-minkyeong.webp
 current_position: "식품의약품안전처 (Ministry of Food and Drug Safety.)"
 aliases: ["Seo, Min Kyeong"]

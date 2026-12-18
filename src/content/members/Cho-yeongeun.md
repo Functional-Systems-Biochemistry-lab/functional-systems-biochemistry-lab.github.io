@@ -4,7 +4,7 @@ name_en: Yeong Eun Cho
 name_ko: 조영은
 role: alumni
 left: 2022
-degree: M.S.
+programs: [ms]
 photo: members/Cho-yeongeun.webp
 current_position: "아이비스바이오 (AEVISBIO, INC.)"
 aliases: ["Cho, Yeong Eun"]

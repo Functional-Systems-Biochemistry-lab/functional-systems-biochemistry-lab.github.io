@@ -4,7 +4,7 @@ name_en: Hong Seok Kang
 name_ko: 강홍석
 role: alumni
 left: 2018
-degree: M.S.
+programs: [ms]
 photo: members/Kang-hongseok.webp
 current_position: "전주 예송요양병원"
 aliases: ["Kang, Hong Seok"]

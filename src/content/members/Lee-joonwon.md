@@ -4,7 +4,7 @@ name_en: Joon Won Lee
 name_ko: 이준원
 role: alumni
 left: 2019
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Lee-joonwon.webp
 current_position: "대웅제약 (Daewoong Pharmaceutical) CO, LTD."
 aliases: ["Lee, Joon Won", "Lee JW"]

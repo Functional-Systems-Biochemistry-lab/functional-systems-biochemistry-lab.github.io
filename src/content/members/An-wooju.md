@@ -4,7 +4,7 @@ name_en: Woo Ju An
 name_ko: 안우주
 role: alumni
 left: 2023
-degree: M.S.
+programs: [ms]
 photo: members/An-wooju.webp
 current_position: null
 aliases: ["An, Woo Ju"]

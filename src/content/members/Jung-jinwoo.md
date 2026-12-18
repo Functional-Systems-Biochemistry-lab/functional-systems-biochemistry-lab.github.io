@@ -4,7 +4,7 @@ name_en: Jin Woo Jung
 name_ko: 정진우
 role: alumni
 left: 2011
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Jung-jinwoo.webp
 current_position: "HK inno.N"
 aliases: ["Jung, Jin Woo"]

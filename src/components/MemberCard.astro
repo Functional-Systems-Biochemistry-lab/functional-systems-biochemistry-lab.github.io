@@ -5,6 +5,7 @@
 // 세로형은 부모 격자(.member-grid 등, row-gap 6px)의 subgrid 6행(사진·이름·과정·분야·입학·이메일)에 줄을 고정해
 // 같은 행의 카드끼리 줄 위치가 맞음. subgrid 미지원 브라우저는 분야 줄 min-height 2줄로 대신함.
 // 가로형(compact, PI): 사진 160px 왼쪽, 글 오른쪽. 400px 이하 1열.
+// 졸업생: 역할 줄("Alumni") 없이 3행에 연구실에서 한 과정을 모두("M.S. · Ph.D.") + 졸업 연도, 4행에 현재 소속.
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/config';
 import { memberName, memberTopic, type MemberEntry } from '../lib/content';
@@ -26,6 +27,8 @@ const name = memberName(member, locale);
 const altName = locale === 'ko' ? d.name_en : d.name_ko;
 const topic = memberTopic(member, locale);
 const isAlumni = d.role === 'alumni';
+/** 졸업생: 연구실에서 한 과정을 시간순으로 이어 붙임(예: "M.S. · Ph.D.") */
+const programs = (d.programs ?? []).map((p) => t(`members.program.${p}`)).join(' · ');
 const sizes = compact ? '160px' : '(max-width: 400px) 100vw, 260px';
 /** 사진이 없을 때 타일에 쓰는 이니셜: 영문 이름의 단어 첫 글자(최대 3자) */
 const initials = d.name_en
@@ -53,22 +56,17 @@ const initials = d.name_en
       {link ? <a href={link}>{name}</a> : name}
       {altName && altName !== name && <span class="member-card__alt muted"> {altName}</span>}
     </h3>
-    <p class="member-card__role label">{t(`members.role.${d.role}`)}</p>
+    {!isAlumni && <p class="member-card__role label">{t(`members.role.${d.role}`)}</p>}
     {!isAlumni && topic && <p class="member-card__topic"><TodoText text={topic} bold /></p>}
     {
-      isAlumni && (
-        <p class="member-card__topic">
-          {d.degree && <span>{d.degree}</span>}
+      isAlumni && (programs || d.left) && (
+        <p class="member-card__programs">
+          <span>{programs}</span>
           {d.left && <span class="mono"> {formatYearMonth(d.left, locale)}</span>}
-          {d.current_position && (
-            <>
-              <br />
-              {t('members.now')}: {d.current_position}
-            </>
-          )}
         </p>
       )
     }
+    {isAlumni && d.current_position && <p class="member-card__topic">{t('members.now')}: {d.current_position}</p>}
     {!isAlumni && d.since && <p class="member-card__since small muted mono">{t('members.since')} {formatYearMonth(d.since, locale)}</p>}
     {d.email && <p class="member-card__email small"><a href={`mailto:${d.email}`}>{d.email}</a></p>}
   </div>
@@ -146,11 +144,18 @@ const initials = d.name_en
     display: block;
   }
   /* 연구 분야(주제) 줄: 기본 bold, ink. PI·일반·Alumni 공통 (§5.6) */
-  .member-card__topic {
-    grid-row: 4;
+  .member-card__topic,
+  .member-card__programs {
     font-size: var(--fs-small);
     font-weight: 700;
     color: var(--ink);
+  }
+  .member-card__topic {
+    grid-row: 4;
+  }
+  /* 졸업생: 연구실에서 한 과정 + 졸업 연도 줄(역할 줄 자리, 3행) */
+  .member-card__programs {
+    grid-row: 3;
   }
   .member-card__since {
     grid-row: 5;

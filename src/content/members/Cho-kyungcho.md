@@ -4,7 +4,7 @@ name_en: Kyung Cho Cho
 name_ko: 조경조
 role: alumni
 left: 2016
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Cho-kyungcho.webp
 current_position: "녹십자 의료재단"
 aliases: ["Cho, Kyung Cho", "Cho KC"]

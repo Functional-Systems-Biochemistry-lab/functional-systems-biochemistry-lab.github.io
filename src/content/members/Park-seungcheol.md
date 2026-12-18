@@ -4,7 +4,7 @@ name_en: Seung Cheol Park
 name_ko: 박승철
 role: alumni
 left: 2018
-degree: M.S.
+programs: [ms]
 photo: members/Park-seungcheol.webp
 current_position: "SK Biopharmaceuticals"
 aliases: ["Park, Seung Cheol", "Park SC"]

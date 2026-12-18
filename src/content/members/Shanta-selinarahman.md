@@ -4,7 +4,7 @@ name_en: Selina Rahman Shanta
 name_ko: Selina Rahman Shanta
 role: alumni
 left: 2012
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Shanta-selinarahman.webp
 current_position: null
 aliases: ["Shanta, Selina Rahman", "Shanta SR"]

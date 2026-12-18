@@ -4,7 +4,7 @@ name_en: Jae Kyung Kim
 name_ko: 김재경
 role: alumni
 left: 2011
-degree: M.S.
+programs: [ms]
 photo: members/Kim-jaekyung.webp
 current_position: "셀트리온 (Celltrion) Inc."
 aliases: ["Kim, Jae Kyung"]

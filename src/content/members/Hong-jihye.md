@@ -4,7 +4,7 @@ name_en: Ji Hye Hong
 name_ko: 홍지혜
 role: alumni
 left: 2014
-degree: M.S.
+programs: [ms]
 photo: members/Hong-jihye.webp
 current_position: "케이 바이오, K-Bio (Osong Medical Innovation Foundation)"
 aliases: ["Hong, Ji Hye", "Hong JH"]

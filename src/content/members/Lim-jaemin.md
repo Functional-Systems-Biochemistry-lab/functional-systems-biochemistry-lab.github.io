@@ -4,7 +4,7 @@ name_en: Jae Min Lim
 name_ko: 임재민
 role: alumni
 left: 2026
-degree: Ph.D.
+programs: [phd]
 photo: members/Lim-jaemin.webp
 current_position: "베르티스(Vertis)"
 aliases: ["Lim, Jae Min"]

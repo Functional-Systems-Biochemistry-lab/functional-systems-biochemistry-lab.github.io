@@ -4,7 +4,7 @@ name_en: Gun Tae Jung
 name_ko: 정건태
 role: alumni
 left: 2026
-degree: Ph.D.
+programs: [phd]
 photo: members/Jung-guntae.webp
 current_position: null
 aliases: ["Jung, Gun Tae"]

@@ -4,7 +4,7 @@ name_en: Jung Rok Lee
 name_ko: 이정록
 role: alumni
 left: 2019
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Lee-jungrok.webp
 current_position: "삼성 바이오로직스 (Samsung Biologics)"
 aliases: ["Lee, Jung Rok"]

@@ -4,7 +4,7 @@ name_en: Won Jin Kim
 name_ko: 김원진
 role: alumni
 left: 2019
-degree: M.S.
+programs: [ms]
 photo: members/Kim-wonjin.webp
 current_position: "삼성 바이오에피스 (Samsung Bioepis) corp."
 aliases: ["Kim, Won Jin", "Kim WJ"]

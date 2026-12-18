@@ -4,7 +4,7 @@ name_en: Kyu Jin Song
 name_ko: 송규진
 role: alumni
 left: 2025
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Song-kyujin.webp
 current_position: "한국생명공학연구원(KRIBB)"
 aliases: ["Song, Kyu Jin"]

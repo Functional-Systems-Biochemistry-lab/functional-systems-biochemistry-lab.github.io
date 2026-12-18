@@ -4,7 +4,7 @@ name_en: Jisook Park
 name_ko: 박지숙
 role: alumni
 left: 2011
-degree: Ph.D.
+programs: [phd]
 photo: members/Park-jisook.webp
 current_position: "아이진 (eyegene inc.)"
 aliases: ["Park, Jisook"]

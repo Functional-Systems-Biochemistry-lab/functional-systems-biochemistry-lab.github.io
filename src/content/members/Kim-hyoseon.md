@@ -4,7 +4,7 @@ name_en: Hyoseon Kim
 name_ko: 김효선
 role: alumni
 left: 2021
-degree: Ph.D.
+programs: [phd]
 photo: members/Kim-hyoseon.webp
 current_position: "식품의약품안전처 (Ministry of Food and Drug Safety.)"
 aliases: ["Kim, Hyoseon"]

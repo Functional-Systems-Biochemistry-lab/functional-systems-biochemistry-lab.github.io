@@ -4,7 +4,7 @@ name_en: Jae Won Lee
 name_ko: 이재원
 role: alumni
 left: 2017
-degree: Post Doc.
+programs: [postdoc]
 photo: members/Lee-jaewon.webp
 current_position: "Police Science Institute (경찰대학치안정책연구소)"
 aliases: ["Lee, Jae Won", "Lee JW"]

@@ -4,7 +4,7 @@ name_en: Jung Hwa Lee
 name_ko: 이정화
 role: alumni
 left: 2013
-degree: Ph.D.
+programs: [phd]
 photo: members/Lee-junghwa.webp
 current_position: null
 aliases: ["Lee, Jung Hwa", "Lee, Jeong Hwa"]

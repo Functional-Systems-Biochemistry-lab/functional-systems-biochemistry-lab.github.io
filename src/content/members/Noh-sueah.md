@@ -4,7 +4,7 @@ name_en: Sue Ah Noh
 name_ko: 노수아
 role: alumni
 left: 2017
-degree: M.S.
+programs: [ms]
 photo: members/Noh-sueah.webp
 current_position: "종근당 (Chong Kun Dang Pharmaceutical) Corp."
 aliases: ["Noh, Sue Ah", "Noh SA"]

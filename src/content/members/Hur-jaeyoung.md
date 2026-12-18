@@ -4,7 +4,7 @@ name_en: Jae Young Hur
 name_ko: 허재영
 role: alumni
 left: 2013
-degree: Post Doc.
+programs: [postdoc]
 photo: members/Hur-jaeyoung.webp
 current_position: "PANAGENE Inc."
 aliases: ["Hur, Jae Young"]

@@ -4,7 +4,7 @@ name_en: Gum-Yong Kang
 name_ko: 강금용
 role: alumni
 left: 2012
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Kang-gumyong.webp
 current_position: "한미약품 (Hanmi Pharm) Co., Ltd."
 aliases: ["Kang, Gum-Yong"]

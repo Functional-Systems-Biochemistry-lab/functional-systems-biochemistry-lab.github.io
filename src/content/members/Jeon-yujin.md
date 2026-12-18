@@ -4,7 +4,7 @@ name_en: Yu Jin Jeon
 name_ko: 전유진
 role: alumni
 left: 2026
-degree: M.S.
+programs: [ms]
 current_position: null
 aliases: ["Jeon, Yu Jin"]
 consent: true

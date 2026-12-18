@@ -4,7 +4,7 @@ name_en: Hyun Ji Lim
 name_ko: 임현지
 role: alumni
 left: 2024
-degree: M.S.
+programs: [ms]
 photo: members/Lim-hyunji.webp
 current_position: null
 aliases: ["Lim, Hyun Ji"]

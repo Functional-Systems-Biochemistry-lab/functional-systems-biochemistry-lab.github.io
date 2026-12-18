@@ -4,7 +4,7 @@ name_en: Min Jung Kim
 name_ko: 김민정
 role: alumni
 left: 2018
-degree: M.S.
+programs: [ms]
 photo: members/Kim-minjung.webp
 current_position: "삼성 바이오로직스 (Samsung Biologics)"
 aliases: ["Kim, Min Jung"]

@@ -4,7 +4,7 @@ name_en: Eun Ju Kim
 name_ko: 김은주
 role: alumni
 left: 2025
-degree: M.S.
+programs: [ms]
 photo: members/Kim-eunju.webp
 current_position: null
 aliases: ["Kim, Eun Ju"]

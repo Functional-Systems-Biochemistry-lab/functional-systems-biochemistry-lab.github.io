@@ -53,7 +53,9 @@ const members = defineCollection({
       .regex(/^\d{4}(-\d{2})?$/, 'left 는 2020 또는 2020-02 형식이어야 합니다.')
       .nullable()
       .optional(),
-    degree: z.string().nullable().optional(), // alumni: 취득 학위 (예: Ph.D., M.S.)
+    // 연구실에서 한 과정(졸업생·박사후연구원 경력), 시간순: ms 석사, phd 박사, postdoc 박사후연구원, research_professor 연구교수.
+    // 학사와 다른 학교에서 한 과정은 적지 않음
+    programs: z.array(z.enum(['ms', 'phd', 'postdoc', 'research_professor'])).default([]),
     topic_en: z.string().nullable().optional(),
     topic_ko: z.string().nullable().optional(),
     photo: z.string().nullable().optional(),

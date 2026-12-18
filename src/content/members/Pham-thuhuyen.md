@@ -4,7 +4,7 @@ name_en: Pham Thu Huyen
 name_ko: Pham Thu Huyen
 role: alumni
 left: 2014
-degree: M.S.
+programs: [ms]
 photo: members/Pham-thuhuyen.webp
 current_position: null
 aliases: ["Pham, Thu Huyen"]

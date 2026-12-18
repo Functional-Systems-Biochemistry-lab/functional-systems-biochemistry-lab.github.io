@@ -4,7 +4,7 @@ name_en: Jae Hun Jung
 name_ko: 정재훈
 role: alumni
 left: 2019
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Jung-jaehun.webp
 current_position: "Thermo fisher"
 aliases: ["Jung, Jae Hun"]

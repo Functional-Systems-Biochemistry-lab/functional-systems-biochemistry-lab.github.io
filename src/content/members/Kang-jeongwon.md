@@ -4,7 +4,7 @@ name_en: Jeong Won Kang
 name_ko: 강정원
 role: alumni
 left: 2016
-degree: Ph.D.
+programs: [ms, phd]
 photo: members/Kang-jeongwon.webp
 current_position: "삼성 바이오로직스 (Samsung Biologics)"
 aliases: ["Kang, Jeong Won", "Kang JW"]

@@ -151,8 +151,13 @@
       "postdoc": "박사후연구원",
       "phd": "박사과정",
       "ms": "석사과정",
-      "undergrad": "학부 인턴",
-      "alumni": "졸업생"
+      "undergrad": "학부 인턴"
+    },
+    "program": {
+      "ms": "석사",
+      "phd": "박사",
+      "postdoc": "박사후연구원",
+      "research_professor": "연구교수"
     }
   },
   "join": {

@@ -4,7 +4,7 @@ name_en: Dae Ho Kim
 name_ko: 김대호
 role: alumni
 left: 2025
-degree: M.S.
+programs: [ms]
 photo: members/Kim-daeho.webp
 current_position: null
 aliases: ["Kim, Dae Ho"]

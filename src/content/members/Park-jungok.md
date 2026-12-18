@@ -4,7 +4,7 @@ name_en: Jung Ok Park
 name_ko: 박정옥
 role: alumni
 left: 2010
-degree: M.S.
+programs: [ms]
 photo: members/Park-jungok.webp
 current_position: "종근당 (Chong Kun Dang Pharmaceutical) Corp."
 aliases: ["Park, Jung Ok"]

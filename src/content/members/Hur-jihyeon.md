@@ -4,7 +4,7 @@ name_en: Ji Hyeon Hur
 name_ko: 허지현
 role: alumni
 left: 2023
-degree: M.S.
+programs: [ms]
 photo: members/Hur-jihyeon.webp
 current_position: null
 aliases: ["Hur, Ji Hyeon"]

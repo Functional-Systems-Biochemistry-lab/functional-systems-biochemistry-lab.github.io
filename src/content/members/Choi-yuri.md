@@ -4,7 +4,7 @@ name_en: Yuri Choi
 name_ko: 최유리
 role: alumni
 left: 2018
-degree: M.S.
+programs: [ms]
 photo: members/Choi-yuri.webp
 current_position: "국립 암센터 (National Cancer Center)"
 aliases: ["Choi, Yuri", "Choi YR"]

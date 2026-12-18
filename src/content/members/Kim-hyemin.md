@@ -4,7 +4,7 @@ name_en: Hye Min Kim
 name_ko: 김혜민
 role: alumni
 left: 2019
-degree: M.S.
+programs: [ms]
 photo: members/Kim-hyemin.webp
 current_position: "동아 에스티팜 (Donga ST pharm) corp."
 aliases: ["Kim, Hye Min", "Kim HM"]
