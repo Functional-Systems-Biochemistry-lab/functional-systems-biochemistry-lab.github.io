@@ -13,6 +13,10 @@ const figure = z.object({
   caption: z.string().optional(),
   credit: z.string().min(1),
   license,
+  // 논문 그림: 라이선스 주소(예: https://creativecommons.org/licenses/by/4.0/)와 DOI(주소 없이 10.xxxx/…)를 적으면
+  // 캡션의 라이선스 이름과 출처가 각각 그 주소로 연결됩니다 (D35)
+  license_url: z.url().optional(),
+  doi: z.string().regex(/^10\.\d{4,9}\/\S+$/, 'doi 는 10.xxxx/... 형식(https://doi.org/ 없이)이어야 합니다.').optional(),
 });
 
 /** 항목 id 는 항상 파일 경로(en/lipidomics)로 — frontmatter 의 slug 가 id 를 덮어쓰지 않게 함 */
@@ -25,12 +29,11 @@ const research = defineCollection({
       slug: z.string().min(1),
       order: z.number().int().positive(),
       title: z.string().min(1),
-      summary: z.string().min(1).max(140),
+      summary: z.string().min(1).max(140), // 한 줄 요약: 홈의 연구 행에 표시. Research 페이지의 요약 글은 본문(Markdown)
       tags: z.array(z.string().min(1)).min(1),
       cover: z.string().nullable().optional(),
       cover_alt: z.string().optional(),
-      workflow: figure.nullable().optional(),
-      figures: z.array(figure).default([]),
+      figures: z.array(figure).default([]), // Research 페이지에 보이는 그림(보통 1장). 논문 그림은 license·credit·doi 필수 (R6)
       status,
       source: z.string().min(1),
     })

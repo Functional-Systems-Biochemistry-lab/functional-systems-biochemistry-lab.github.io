@@ -59,6 +59,9 @@ function checkFigure(file, fig, label) {
   if (!fig.alt || !String(fig.alt).trim()) fail(file, `${label}: alt(대체 텍스트) 누락`);
   if (!fig.credit || !String(fig.credit).trim()) fail(file, `${label}: credit(출처) 누락 (R6)`);
   if (!LICENSES.includes(fig.license)) fail(file, `${label}: license 는 ${LICENSES.join('|')} 중 하나여야 함 (R6)`);
+  // 논문 등 남의 그림(own 이 아님)은 출처로 가는 DOI 가 있어야 캡션에서 논문으로 연결됩니다 (D35)
+  if (fig.license && fig.license !== 'own' && !fig.doi) warn(file, `${label}: 논문 그림이면 doi 권장(출처 링크)`);
+  if (fig.license === 'cc-by' && !fig.license_url) warn(file, `${label}: cc-by 그림은 license_url(라이선스 주소·버전) 권장`);
 }
 
 const statusCount = { draft: 0, review: 0, final: 0 };
@@ -90,8 +93,9 @@ function noteStatus(file, data) {
         if (!assetExists(data.cover)) fail(f, `cover 파일 없음 src/assets/${data.cover}`);
         if (!data.cover_alt) fail(f, 'cover 가 있으면 cover_alt 필요');
       }
-      if (data.workflow) checkFigure(f, data.workflow, 'workflow');
+      if (data.workflow) warn(f, 'workflow 는 더 쓰지 않는 항목입니다(D35). 그림은 figures 에 적으세요');
       (data.figures ?? []).forEach((fig, i) => checkFigure(f, fig, `figures[${i}]`));
+      if (!(data.figures ?? []).length) warn(f, 'figures 가 비어 있음 — Research 페이지에 그림 없이 요약만 나옵니다');
       byLocale[l][base] = data;
     }
     const n = Object.keys(byLocale[l]).length;

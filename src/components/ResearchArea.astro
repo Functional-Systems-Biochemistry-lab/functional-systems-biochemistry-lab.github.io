@@ -1,0 +1,98 @@
+---
+// 연구 분야 한 항목 (Research 페이지, D35): 번호 · 제목 · 요약 글(본문) · 관련 논문 링크는 왼쪽, 그림(출처·라이선스)은 오른쪽.
+// 상세 페이지는 없습니다. id={slug} 가 있어 /research#<slug> 로 바로 올 수 있습니다(홈 연구 행, 논문 목록의 분야 링크).
+// D28: 박스 없이 위 1px 구분선만. 860px 이하에서는 글 → 그림 순서로 1열.
+import type { Locale } from '../i18n/config';
+import type { ResearchEntry } from '../lib/content';
+import { useTranslations } from '../lib/i18n';
+import { href } from '../lib/url';
+import Figure from './Figure.astro';
+
+interface Props {
+  entry: ResearchEntry;
+  locale: Locale;
+  /** 이 분야 keywords 가 붙은 논문 수. 0 이면 관련 논문 링크를 그리지 않음 */
+  pubCount?: number;
+}
+const { entry, locale, pubCount = 0 } = Astro.props;
+const t = useTranslations(locale);
+const d = entry.data;
+const number = String(d.order).padStart(2, '0');
+const body = entry.rendered?.html?.trim() ?? '';
+---
+
+<article class="area" id={d.slug}>
+  <div class="area__text">
+    <span class="area__num" aria-hidden="true">{number}</span>
+    <h2 class="area__title">{d.title}</h2>
+    {body ? <div class="area__body prose" set:html={body} /> : <p class="area__body">{d.summary}</p>}
+    {
+      pubCount > 0 && (
+        <p class="area__pubs">
+          <a href={`${href(locale, '/publications')}?area=${d.slug}`}>
+            {t('research.related_pubs')} ({pubCount}) →
+          </a>
+        </p>
+      )
+    }
+  </div>
+  {
+    d.figures.length > 0 && (
+      <div class="area__figures">
+        {d.figures.map((f) => (
+          <Figure figure={f} locale={locale} zoom sizes="(max-width: 860px) 100vw, 620px" />
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .area {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 28px;
+    align-items: start;
+    padding-block: 40px 64px;
+    border-top: 1px solid var(--line);
+  }
+  .area__text {
+    grid-column: 1 / span 5;
+  }
+  .area__figures {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: var(--gap);
+  }
+  .area__num {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--muted-2);
+  }
+  .area__title {
+    font-size: var(--fs-h2-prose);
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+  .area__body {
+    max-width: 60ch;
+  }
+  .area__pubs {
+    margin: 20px 0 0;
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .area {
+      padding-block: 32px 48px;
+    }
+    .area__text,
+    .area__figures {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

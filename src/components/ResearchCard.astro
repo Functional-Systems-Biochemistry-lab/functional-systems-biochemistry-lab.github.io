@@ -1,5 +1,6 @@
 ---
 // 연구 분야 행 (D28, 카드 아님): 큰 번호 · (showTags: 연구 키워드 한 줄, mono) · 큰 제목 · 한 줄 요약, 대표 이미지(16:9)는 오른쪽. 위아래 1px 구분선만.
+// 홈의 연구 구역에서 씁니다. 분야별 상세 페이지가 없으므로(D35) 링크는 Research 페이지의 해당 분야(#slug)로 갑니다.
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/config';
 import type { ResearchEntry } from '../lib/content';
@@ -24,7 +25,7 @@ const tagNames = showTags
     })
   : [];
 const cover = resolveAsset(entry.data.cover);
-const url = href(locale, `/research/${entry.data.slug}`);
+const url = `${href(locale, '/research')}#${entry.data.slug}`;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const number = String(entry.data.order).padStart(2, '0');
 ---

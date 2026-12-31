@@ -92,10 +92,15 @@ status: draft
 
 ### 3.4 연구 분야 글·그림 고치기
 
+연구(Research)는 한 페이지입니다. 분야마다 요약 글과 그림 한 장이 나옵니다(분야별 상세 페이지는 없습니다).
+
 - `src/content/research/en/<slug>.md` 와 `ko/<slug>.md` 를 함께 고칩니다.
-- 본문은 `## Background`(배경) → `## Approach`(접근 방법) → `## Representative results`(대표 결과) 순서의 소제목을 유지합니다. 한국어 파일은 `## 배경`, `## 접근 방법`, `## 대표 결과`.
-- 그림을 넣을 때는 frontmatter의 `figures:` 에 `src`, `alt`, `caption`, `credit`, `license` 를 **모두** 적습니다. `license` 는 `own`(연구실 제작), `cc-by`, `permission`(허가 받음), `oa`(오픈액세스 논문 그림) 중 하나입니다. 출처가 없는 그림은 쓰지 않습니다.
-- 그림 규격: 16:9, 폭 1600px 이상, WebP 또는 PNG. 파일명 `research-<slug>-01.webp`.
+- **요약 글**: 파일 아래쪽 본문에 문단 1~2개로 씁니다. 소제목(`##`)은 쓰지 않습니다. 연구실 성과나 숫자는 논문 등 근거가 있는 것만 적고, 근거를 `source` 에 적어 둡니다.
+- **한 줄 요약**(`summary`, 140자 이내)은 홈 화면의 연구 목록에 나옵니다. `cover` 는 홈 연구 목록의 작은 그림입니다.
+- **그림**: frontmatter의 `figures:` 에 `src`, `alt`, `caption`, `credit`, `license` 를 **모두** 적습니다. `license` 는 `own`(연구실 제작), `cc-by`, `permission`(허가 받음), `oa`(오픈액세스) 중 하나입니다. 출처가 없는 그림은 쓰지 않습니다.
+- **논문 그림을 쓸 때**: 논문 페이지에 "CC BY" 라이선스가 적혀 있는 오픈액세스 논문의 그림만 쓸 수 있습니다. 우리 연구실 논문이어도 구독 논문의 그림은 출판사 허가 없이 올리면 안 됩니다. 그림은 자르거나 고치지 말고, `credit` 에 `저자 et al., 저널 연도, Fig. 번호`, `license: cc-by`, `license_url`(예: `https://creativecommons.org/licenses/by/4.0/`), `doi`(예: `10.1038/srep18189`)를 적습니다. 그러면 그림 아래에 출처와 라이선스가 링크로 표시됩니다.
+- 그림 규격: 폭 1600px 이하 WebP(원본 비율 그대로). 파일명은 `research-<slug>-02.webp` 처럼 번호를 붙여 `src/assets/research/` 에 넣습니다.
+- 잘 모르겠으면 "lipidomics 분야 그림을 ○○ 논문 Fig. 2로 바꿔줘"라고 요청하면 라이선스를 확인하고 바꿔 줍니다.
 
 ### 3.5 지원 안내(Join Us) 수정
 

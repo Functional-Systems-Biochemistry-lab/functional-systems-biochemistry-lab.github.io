@@ -68,7 +68,7 @@
 | D2 | 주 독자는 대학원·인턴 지원자 | 확정 | |
 | D3 | Faculty 별도 메뉴 유지(교수님 1분) | 확정 | 기존 사이트는 Group Member 하위 |
 | D4 | About Us는 별도 메뉴 없이 Home에 간단히 표시 | 확정 | |
-| D5 | Research = 목록 + 분야별 상세 6개(대표 그림, 관련 논문 그림, 분야 소개) | 확정 | 제목은 §5.3 |
+| D5 | Research = 목록 + 분야별 상세 6개(대표 그림, 관련 논문 그림, 분야 소개) | 확정 | 제목은 §5.3. 2026-12-31 D35 로 대체(상세 페이지 없음) |
 | D6 | 기존 사이트 내용만 참고하고 거의 새로 제작 | 확정 | |
 | D7 | 교수님 약력·학력·경력·연구 관심사·연락처·수상은 사용자가 보유, 나중에 삽입 | 확정 | `[TODO]` 자리 확보 |
 | D8 | Publications 자동 연동, 연구 분야 태그로 Research와 연결 | 확정 | 방식(BibTeX)은 제안 |
@@ -98,6 +98,7 @@
 | D32 | 개인정보 처리 안내 페이지 `/privacy`(한/영): 문의 폼이 이름·이메일을 받으므로 신설. 구성 ① 수집 항목 ② 이용 목적 ③ 보유·이용 기간 ④ 외부 폼 서비스(Web3Forms) 경유 ⑤ 열람·정정·삭제 요청(대표 이메일) ⑥ 쿠키·방문 통계 ⑦ 시행일. 헤더 메뉴에는 넣지 않고 푸터 링크(`site.yml` `nav.footer`, i18n `nav.privacy`)만. 본문은 `pages/{en,ko}/privacy.md`(prose, 박스 없음). 문의 폼의 동의 문구·안내문에서 링크 | 확정 | 사용자 요청(2026-11-26). 미확정(보유 기간·책임자·시행일·국외 이전 고지 여부)은 `[TODO]`(Q17). ⑥은 코드 점검 결과(`src`·`public`에 cookie·localStorage·sessionStorage·분석 스크립트·외부 스크립트 없음) 기준 — 단 Contact 의 구글 지도 iframe(D27)은 Google 서버에서 불러오므로 Google 이 쿠키를 설정할 수 있다고 함께 적음. Markdown 에서 `site.yml` 값을 쓰는 표식 `{{site.contact.email}}`(remark 플러그인 `src/lib/remark-site-vars.mjs`, TODO 값이면 `[TODO: site.yml …]` 표식) 도입. 구현 `src/views/PrivacyView.astro`, `routes.ts` `privacy` |
 | D33 | Home 구성: 참고 이미지(다른 연구실 데모 홈)의 섹션 구성 채택, 스타일은 B 규칙(D28) 유지. 순서 Hero → About → Research(번호 행 + 키워드 한 줄) → News(4:8) → Selected papers(`selected` 최신 `HOME_SELECTED_MAX`=5편, PubList 읽기 전용, 5:7) → People(제목 위 전폭, PI 가로 카드 + 현재 구성원 최대 4명 + 전체 보기) → Join Us 밴드(왼쪽 글, 오른쪽 모집 구분 2줄 + 금색 버튼) → Contact 요약(연락처 5 : 지도 7, `ContactInfo.astro` 공용, 문의하기 링크). 섹션 불투명 배경 없음(밴드만 예외), 860px 이하 1열 | 확정 | 사용자 요청(2026-11-26). 모집 구분의 한 줄 설명은 Q5 확정 전이라 `[TODO]`. Contact 블록은 `ContactInfo.astro`로 빼서 Contact 페이지와 공용(페이지 보이는 내용 동일 확인). 구현 `HomeView.astro`, `JoinBand.astro`(`items`), `ResearchCard.astro`(`showTags`), `src/lib/publications.ts`(`HOME_SELECTED_MAX`, `sortByYearIf`), i18n `home.pubs_label/people_all/join_grad/join_intern/join_todo/contact_link` |
 | D34 | 졸업생 반영: 사용자 제공 엑셀(`inbox/members/alumni.xlsx`)로 `role: alumni` 44명 파일 생성. ① 파일명 `Surname-given`(성 + 이름 붙여 쓰기, 예 `Park-jungok`), `id` 는 파일명과 같아야 함(`check.mjs`) ② `left` 는 연도(`2019`) 또는 연월(`2019-02`) 허용 — 연도만 아는 자료에서 월을 지어내지 않기 위함, 숫자로 적어도 문자열로 받음(`src/content.config.ts`) ③ `programs` 는 연구실에서 한 과정을 시간순으로 모두 적은 목록(예 `[ms, phd]`; 값은 `ms` 석사·`phd` 박사·`postdoc` 박사후연구원·`research_professor` 연구교수). 최종 학위 한 줄이던 `degree` 를 대체함(2026-12-18). 엑셀·옛 사이트 학력 줄에서 학사(B.S.)와, 연구실이 있던 학교·학과(건국대 분자생명공학과, 경희대 응용화학과) 밖에서 한 과정(예: 오사카대 석·박사)은 뺌. 연구교수는 `programs: [research_professor]`·`left: null` ④ `current_position` 은 엑셀의 현재 소속 그대로 ⑤ `aliases` 는 논문(bib) 저자 표기와 대조해 만듦(2026-12-16): 이름 전체 별칭(`Park, Jung Ok`)은 모두 넣고, 이니셜 별칭(`Kang JW`)은 bib 에 이니셜 표기가 있고 같은 이니셜의 다른 사람이 없고 재학 기간 안일 때만, 로마자만 다른 이름(`Lee, Jeong Hwa`)은 논문 3편 이상이 재학 기간 안에 나오고 다른 구성원과 함께 나올 때만 넣음(동명이인 오표시 방지) ⑥ 사진은 옛 사이트 졸업생 페이지에 공개돼 있던 사진을 정사각 WebP(최대 640px)로 변환해 `src/assets/members/<id>.webp` 에 두고 `photo` 로 연결(사용자 요청 2026-12-16), 옛 사이트에 사진이 없는 1명은 이니셜 칸 ⑦ 현재 구성원(박사후연구원 오재원)은 졸업생에서 제외 | 제안 | 사용자 요청(2026-12-16). `consent: true` 는 "옛 사이트에 공개돼 있던 정보 기반이라 게시 가능"이라는 사용자 확인에 따름(각 파일 `source` 에 기록). 2024년 이후 졸업생의 현재 소속은 옛 사이트에 없던 정보. 졸업생 카드는 현재 구성원과 같은 `MemberCard`(사진 칸 있는 형태)를 쓰고, 구역이 길어지는 것은 사용자가 감수하기로 함(2026-12-16). 카드에는 "Alumni" 라벨을 두지 않고 3행에 과정+졸업 연도(`M.S. · Ph.D. 2019`, 국문 `석사 · 박사 2019`), 4행에 현재 소속을 표시(사용자 요청 2026-12-18). 구현 `src/content/members/*.md`, `src/content.config.ts` |
+| D35 | Research 를 한 페이지로: 분야별 상세 페이지(`/research/<slug>` ×6)를 없애고 Research 페이지에 분야마다 요약 글과 그림만 둠(D5 대체). ① 그림은 논문 목록에 있는 연구실 논문의 그림을 쓰되, R6 에 따라 재사용이 허용된 라이선스(CC BY)인 논문만 — 캡션에 출처(DOI 링크)와 라이선스(주소 링크) 표시, 자르지 않고 폭 1600px WebP 로만 변환 ② 재사용 가능한 논문이 없는 분야(질산화 단백질)는 자체 모식도 + `[TODO]`(출판사 허가 필요, Q7) ③ 요약 글은 콘텐츠 파일 본문(문단 1~2개: 분야 설명 + 그림 논문의 예시 한 문장), 한 줄 `summary` 와 `cover` 는 홈 연구 행에 계속 사용 ④ 분야는 `/research#<slug>` 로 연결(홈 연구 행, 논문 목록의 분야 링크), 분야마다 관련 논문 목록(`/publications?area=<slug>`)으로 가는 링크 한 줄 ⑤ 그림을 누르면 큰 그림을 새 탭으로 엶 ⑥ 배경 그림 `dots-wave.svg` 는 요약 글과 겹쳐 Research 페이지에서만 뺌(D26 ①) | 확정 | 사용자 요청(2026-12-31). 한 페이지 구조와 "논문 그림 사용"은 사용자 결정, 분야별 그림 선정과 요약 글은 Claude 초안이라 교수님 확인 전 draft(§5.3 표). 구현 `ResearchIndexView.astro`, `ResearchArea.astro`, `Figure.astro`(`doi`·`license_url`·`zoom`), `routes.ts`, `content.config.ts`, `src/content/research/*`, `src/assets/research/*-02.webp` |
 
 ---
 
@@ -107,7 +108,7 @@
 |---|---|---|---|---|
 | Home / 홈 | `/` | 1 | 한/영 | About 요약 포함 |
 | Faculty / 교수 | `/faculty` | 1 | 한/영 | |
-| Research / 연구 | `/research`, `/research/<slug>` ×6 | 1 | 한/영 | |
+| Research / 연구 | `/research` | 1 | 한/영 | 한 페이지에 6개 분야, 상세 페이지 없음(D35). 분야는 `/research#<slug>` |
 | Facility / 연구 장비 | `/facility` | 1 | 한/영 | D10 |
 | Publications / 논문 | `/publications` | 1 | 영문 목록 | 한국어 경로는 UI만 국문 |
 | Members / 구성원 | `/members` | 1 | 한/영 | Current(Graduate, Undergraduate) + Alumni |
@@ -132,7 +133,7 @@ Hero → About → Research → News → Selected papers(최신 5편) → People
 
 1. **Hero**: 연구실명, 한 줄 소개(2문장 이하), 버튼 [Join Us] [Publications], 대표 이미지(연구실 사진 또는 자체 그림. 없으면 질량 스펙트럼 SVG + "Illustration only" 캡션).
 2. **About** (3~4문장): 무엇을 하는지, 어떤 방식인지, 누구와 일하는지. 연구 철학·문화처럼 길어지는 내용은 Join Us로.
-3. **Research 하이라이트**: 번호 행 6개(연구 키워드 한 줄 + 제목 + 한 줄 요약 + 대표 이미지) → 각 상세로 링크. 제목 위·전폭.
+3. **Research 하이라이트**: 번호 행 6개(연구 키워드 한 줄 + 제목 + 한 줄 요약 + 대표 이미지) → Research 페이지의 해당 분야(`/research#<slug>`)로 링크(D35). 제목 위·전폭.
 4. **News**: 최근 3건(없으면 숨김). 왼쪽 라벨·제목·전체 보기, 오른쪽 목록(4:8).
 5. **Selected papers**(`id="pubs"`): `keywords`의 `selected` 중 최신 5편(`HOME_SELECTED_MAX`, 연도↓·IF↓). PubList 읽기 전용(연도 소제목·멤버 굵게·저자 접기). 아래에 논문 전체 보기 + PubMed·Google Scholar(Faculty `links`가 실제 값일 때). 0편이면 숨김. 5:7.
 6. **People**: 제목 위 전폭 → PI 가로 카드 → 현재 구성원 최대 4명 한 행(사진 자리·분야 bold) → 구성원 전체 보기. 현재 구성원 0명이면 PI와 링크만(빈 안내 문구 없음).
@@ -151,11 +152,11 @@ Hero → About → Research → News → Selected papers(최신 5편) → People
 - 사진, 이름(국/영), 소속·직위, 연락처(기관 이메일 `[TODO]`).
 - 학력, 경력(연도 역순 타임라인), 연구 관심사, 수상·활동, 대표 논문(선택, Publications의 `selected`), 외부 링크(Google Scholar, ORCID, PubMed `[TODO]`).
 - 자료 출처: 사용자 보유 자료(D7) → `inbox/faculty/`. 기존 사이트 Professor 페이지에 학력·경력이 있으나 참고만 하고 사용자가 준 최신본으로 대체.
-- 대표 논문: `keywords`의 `selected`, 교수님 저자 논문 중 JCR 2025 IF 상위 8편(합의문·데이터베이스 제외, 동률은 최신 우선, 2026-11-26 사용자 요청), 2열 표시(`src/components/SelectedPubs.astro`, 640px 이하 1열). 항목은 글자만: 저널+연도(큰 글씨, 연도 `--accent`) → 저자 줄(제1저자 + 교수님 굵게 + et al.; 교수님이 제1저자면 제1·제2저자 + et al.; 3명 이하면 전부. 교수님 판별은 `site.yml` `pi_id` 멤버의 `aliases`) → 제목(전체가 링크: DOI > PubMed > url, `sanitizeTitle`). IF·분야 태그·PubMed·PDF 는 표시하지 않음. 정렬 연도 내림차순, 같은 연도는 IF 내림차순. Publications·Research 의 `PubList`와는 별개.
+- 대표 논문: `keywords`의 `selected`, 교수님 저자 논문 중 JCR 2025 IF 상위 8편(합의문·데이터베이스 제외, 동률은 최신 우선, 2026-11-26 사용자 요청), 2열 표시(`src/components/SelectedPubs.astro`, 640px 이하 1열). 항목은 글자만: 저널+연도(큰 글씨, 연도 `--accent`) → 저자 줄(제1저자 + 교수님 굵게 + et al.; 교수님이 제1저자면 제1·제2저자 + et al.; 3명 이하면 전부. 교수님 판별은 `site.yml` `pi_id` 멤버의 `aliases`) → 제목(전체가 링크: DOI > PubMed > url, `sanitizeTitle`). IF·분야 태그·PubMed·PDF 는 표시하지 않음. 정렬 연도 내림차순, 같은 연도는 IF 내림차순. Publications 의 `PubList`와는 별개.
 
 ### 5.3 Research
 
-**목록 페이지**: 6개 카드. 아래 순서와 제목을 그대로 사용(사용자 제공).
+한 페이지(`/research`)에 6개 분야를 아래 순서와 제목 그대로 표시(사용자 제공). 분야별 상세 페이지는 없음(D35, 2026-12-31).
 
 | 순서 | slug | 국문 제목 | 영문 제목 |
 |---|---|---|---|
@@ -166,19 +167,33 @@ Hero → About → Research → News → Selected papers(최신 5편) → People
 | 5 | `nitroproteomics` | 질량분석기를 이용한 질산화 단백질 분석 | Nitroproteomics using mass spectrometry |
 | 6 | `systems-biology` | 시스템 생물학 | Systems biology |
 
-**상세 페이지 템플릿** (순서 고정):
+**분야 항목 구성** (순서 고정, `src/components/ResearchArea.astro`):
 
-1. 제목(국/영) + 한 줄 요약
-2. 배경(3~4문장): 왜 이 연구를 하는가
-3. 접근 방법: workflow 그림 1장 + 2~3문장
-4. 대표 결과: 그림 1~2장 + 캡션(`credit`, `license` 필수)
-5. 관련 논문: Publications 중 `keywords`에 해당 slug가 있는 논문 3~5편 자동 표시 + 전체 보기 링크
-6. 이전/다음 분야 링크
+1. 번호 + 제목(국/영)
+2. 요약 글(문단 1~2개): 이 분야가 무엇이고 연구실이 어떻게 접근하는지 + 그림 논문의 예시 한 문장
+3. 관련 논문 목록으로 가는 링크 한 줄(`/publications?area=<slug>`, 편수 표시)
+4. 그림 1장(필요하면 2장) + 캡션(`credit`, `license` 필수. 논문 그림은 `doi`·`license_url` 도) — 그림을 누르면 큰 그림이 새 탭으로 열림
+
+레이아웃: 글 5 : 그림 7(860px 이하에서는 글 → 그림 순서로 1열), 항목 사이는 1px 구분선. 각 항목에 `id=<slug>` — 홈의 연구 행과 논문 목록의 분야 링크가 `/research#<slug>` 로 연결.
 
 **규칙**
-- 그림 규격: 16:9, 폭 1600px 이상, WebP 또는 PNG. 파일명 `research-<slug>-NN.ext`. 대체 텍스트(국/영) 필수.
-- 논문 그림은 R6 적용. 저자인 경우에도 출판 계약에 따라 허가가 필요할 수 있음. 가능하면 연구실이 새로 그린 요약 그림 + 논문 링크 사용.
-- 본문 초안은 일반 정의 수준(R4). 연구실 성과·수치는 사용자 자료가 올 때까지 `[TODO]`.
+- 그림은 논문 목록(`data/publications.bib`)에 있는 연구실 논문의 그림을 우선 사용(사용자 요청 2026-12-31). R6 에 따라 재사용이 허용된 라이선스(CC BY)인 논문만 씀. 구독 논문과, CC 표시 없이 무료 공개만 된 논문은 저자여도 출판사 허가 전에는 쓰지 않음.
+- 라이선스는 논문 페이지의 라이선스 문구나 PMC 전문의 `<license>` 로 확인. 캡션에 출처(저자·저널·연도·그림 번호 → DOI 링크)와 라이선스(이름·버전 → 라이선스 주소 링크)를 표시.
+- 그림은 자르거나 고치지 않고 크기·형식만 바꿈(폭 1600px 이하 WebP, 원본 비율). 파일명 `research-<slug>-NN.webp`(`-01.svg` 는 홈 연구 행에 쓰는 자체 모식도 `cover`). 대체 텍스트(국/영) 필수.
+- 재사용 가능한 논문이 없는 분야는 자체 모식도(`license: own`, "Illustration only")를 쓰고 `[TODO]` 로 표시(Q7).
+- 요약 글의 연구실 성과·수치는 근거가 있는 것만(R4): 기존 사이트 덤프의 연구 소개(§11)와 해당 논문 초록. 각 파일 `source` 에 근거 기록, 교수님 확인 전 `draft`.
+- 한 줄 `summary`(140자 이내)는 홈의 연구 행에 씀.
+
+현재 그림(2026-12-31 선정, 교수님 확인 전):
+
+| 분야 | 그림 | 라이선스 |
+|---|---|---|
+| `biomarker-discovery` | Lim et al., Mol Cell Proteomics 2024, Fig. 1 (doi:10.1016/j.mcpro.2024.100826) | CC BY 4.0 |
+| `imaging-ms` | Park et al., PLoS One 2014, Fig. 3 (doi:10.1371/journal.pone.0103955) | CC BY 4.0 |
+| `lipidomics` | Jung et al., Sci Rep 2020, Fig. 3 (doi:10.1038/s41598-020-62823-0) | CC BY 4.0 |
+| `ptm` | Park et al., Sci Rep 2015, Fig. 1 (doi:10.1038/srep18189) | CC BY 4.0 |
+| `nitroproteomics` | 자체 모식도(placeholder). 이 분야 논문 5편은 모두 재사용 라이선스가 없음 | own |
+| `systems-biology` | Jang et al., Mol Psychiatry 2022, Fig. 6 (doi:10.1038/s41380-022-01822-1) | CC BY 4.0 |
 
 ### 5.4 Facility
 
@@ -191,9 +206,9 @@ Hero → About → Research → News → Selected papers(최신 5편) → People
 
 - **소스**: `data/publications.bib` (Zotero 내보내기). 연도 역순 그룹.
 - **항목 형식(D29)**: 블록형 3줄 — ① 제목(굵게) ② 저자(연구실 멤버 굵게) ③ 저널(`--accent`·600, 링크 아님) 연도;권(호):쪽(muted) · IF · DOI(링크 아이콘)/PubMed/PDF · 분야 링크(굵은 밑줄 평문).
-- **목록 페이지 동작(D29)**: 연도별 \| 저널별 보기 전환(`?view=journal`, 저널명 알파벳순·안에서는 연도 내림차순, 제목 "저널 · IF n · 편수". 저널명은 `normalizeName` 키로 묶어 표기 차이를 무시하고 가장 많이 쓰인 표기·IF 를 보여 줌), 분야 필터(`?area=`), 10편씩 페이지네이션(`?page=`, `src/lib/publications.ts`의 `PUBS_PER_PAGE`). 필터·보기를 바꾸면 1페이지, 빈 그룹 제목 숨김. JS 없으면 연도별 전체 목록. Research 상세의 관련 논문 5편에는 탭·필터·페이지네이션 없음.
+- **목록 페이지 동작(D29)**: 연도별 \| 저널별 보기 전환(`?view=journal`, 저널명 알파벳순·안에서는 연도 내림차순, 제목 "저널 · IF n · 편수". 저널명은 `normalizeName` 키로 묶어 표기 차이를 무시하고 가장 많이 쓰인 표기·IF 를 보여 줌), 분야 필터(`?area=`), 10편씩 페이지네이션(`?page=`, `src/lib/publications.ts`의 `PUBS_PER_PAGE`). 필터·보기를 바꾸면 1페이지, 빈 그룹 제목 숨김. JS 없으면 연도별 전체 목록.
 - **저자 접기(D30)**: 저자가 `AUTHOR_FOLD_LIMIT`(= 10, `src/lib/publications.ts` 한 곳에서 변경)명을 넘으면 앞 3명 · 숨은 구간의 연구실 구성원 · … · 마지막 저자만 보이고 "+N more / Show less" 버튼으로 펼침. 서버는 전체 저자를 그리므로 JS 없으면 전체 표시.
-- **분야 연결**: BibTeX `keywords`에 Research slug(예: `lipidomics, ptm`) 기재 → 해당 Research 상세에 자동 노출. 목록 페이지에서 분야별 필터.
+- **분야 연결**: BibTeX `keywords`에 Research slug(예: `lipidomics, ptm`) 기재 → 목록 페이지의 분야별 필터와 Research 페이지의 분야별 "관련 논문" 링크(편수)에 반영. 논문 항목의 분야 링크는 `/research#<slug>` 로 감(D35).
 - **멤버 강조**: 멤버 파일의 `aliases`(예: `Kim KP`, `Kim, Kwang Pyo`)로 저자명 매칭.
 - **링크**: DOI/PubMed 링크가 기본. PDF는 오픈액세스 논문만 `pdf` 필드로 연결(R6).
 - **IF 기준**: 전 논문 JCR 2025(Clarivate) 값으로 통일, JCR 미수록 학술지는 비움(2026-11-26 사용자 결정). 목록 소개 아래 안내 한 줄(i18n `publications.if_note`, 한/영, `[TODO]` 없음). bib 헤더 주석에 같은 규칙.
@@ -281,21 +296,23 @@ Hero → About → Research → News → Selected papers(최신 5편) → People
 
 콘텐츠 컬렉션 스키마(zod 등)로 frontmatter를 검증. 아래는 필수 필드.
 
-**research** (`src/content/research/<locale>/<slug>.md`, 본문 = 배경/접근/결과)
+**research** (`src/content/research/<locale>/<slug>.md`, 본문 = 요약 글 1~2문단, D35)
 
 ```yaml
 slug: lipidomics
 order: 3
 title: Lipidomics using mass spectrometry   # ko 파일은 국문 제목
-summary: ...                                # 한 줄, 140자 이내
+summary: ...                                # 한 줄, 140자 이내 (홈의 연구 행)
 tags: [lipidomics]                          # BibTeX keywords와 매칭
-cover: <src/assets 기준 경로>
-figures:
+cover: <src/assets 기준 경로>               # 홈 연구 행의 작은 그림(자체 모식도). cover_alt 필요
+figures:                                    # Research 페이지의 그림(보통 1장)
   - src: ...
     alt: ...
     caption: ...
     credit: "Author et al., Journal Year, Fig. 2"
-    license: own   # own | cc-by | permission | oa
+    license: cc-by   # own | cc-by | permission | oa
+    license_url: "https://creativecommons.org/licenses/by/4.0/"   # 논문 그림: 라이선스 주소(버전 표시에 사용)
+    doi: 10.xxxx/yyyy                                             # 논문 그림: 출처 링크
 status: draft      # draft | review | final
 source: 사용자 제공
 ```
@@ -433,7 +450,7 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 - **새 논문**: `data/publications.bib`에 BibTeX 추가 → `keywords`에 Research slug 기입 → 멤버 저자명 표기 통일 → `npm run pubs:check` → `npm run build`.
 - **멤버 추가·졸업**: `src/content/members/<id>.md` 추가 또는 `role: alumni`와 `left` 기입. `consent` 확인. 사진은 정사각, 800px 이하, WebP.
 - **뉴스·모집 공고**: `src/content/news/{en,ko}/날짜-제목.md`.
-- **연구 분야 갱신**: 해당 slug의 en/ko 모두 수정. 그림 추가 시 `credit`, `license` 기입.
+- **연구 분야 갱신**: 해당 slug의 en/ko 모두 수정(본문 = 요약 글). 그림은 `figures` 에 `credit`, `license` 기입 — 논문 그림은 CC BY 논문만 쓰고 `doi`·`license_url` 도 기입(§5.3).
 - **모집 상태 변경**: `pages/{en,ko}/join.md` 수정. 날짜가 들어가는 문구는 News로. 교수님 확인 후 `status: final`.
 - **inbox 처리**: 파일 종류별 분류 → 콘텐츠로 변환 → `source` 기록 → `inbox/_done/`로 이동 → §13·§14 갱신. 저해상도 이미지, 출처 불명 자료, 동의가 불명확한 인물 정보는 사용하지 않고 §12에 질문.
 - **번역 동기화**: en 변경 시 ko를 같은 구조로 갱신. 못 하면 `[TODO ko]` 표시.
@@ -491,7 +508,7 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 | Q4 | 교수님 약력·연락처·수상(D7) | Faculty | `[TODO]` 자리 | 열림 |
 | Q5 | Join Us: 모집 구분, 지원 방법, 인건비 안내 범위, 인턴 조건, 수신 이메일 | Join Us | `상시 모집, 문의 환영` draft | 열림 |
 | Q6 | Alumni 공개 동의 | Members | 공개하지 않음 | 닫힘(2026-12-16): 사용자가 "옛 사이트에 공개돼 있던 정보 기반이라 게시 가능"으로 결정, 졸업생 44명 반영(`consent: true`, `source` 에 근거 기록). 2024년 이후 졸업생의 현재 소속은 옛 사이트에 없던 정보 |
-| Q7 | Research 6개의 대표 그림, 논문 그림, 소개문 | Research | 일러스트 placeholder | 열림 |
+| Q7 | Research 6개의 그림과 요약 글 확인 | Research | 5개 분야는 CC BY 논문 그림 + 요약 초안, 질산화 단백질은 자체 모식도(2026-12-31, D35) | 열림: ① 분야별 그림 선정과 요약 글 교수님 확인 ② 질산화 단백질 분야는 재사용 가능한 논문이 없어 논문 그림(예: Kim et al., Anal Chem 2011)을 쓰려면 출판사 허가 필요 |
 | Q8 | 2024~2026 논문 목록 | Publications | – | 닫힘(2026-11-26): 사용자 제공 `publications.bib` 191편(2010~2026) 반영. `impactfactor`는 JCR 2025 학술지 값으로 통일, `selected` 8편 지정(사용자 제공 bib, 2026-11-26). `keywords`(Research slug)는 초안이라 사용자 확인 필요(pubs:check 경고 93건) |
 | Q9 | GitHub 계정/조직명(주소) | 배포 | – | 닫힘(2026-11-25): Organization `Functional-Systems-Biochemistry-lab`, 저장소 `functional-systems-biochemistry-lab.github.io` |
 | Q10 | 학교·학과 도메인 사용 가능 여부 | 주소 | `github.io` | 열림 |
@@ -516,7 +533,7 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 | `docs/MAINTAINING.md` | 0 | – | – | 초안 | |
 | Home | 1 | 초안 | 초안 | 초안 | Q1, Q14 |
 | Faculty | 1 | 골격 | 골격 | 골격 | Q4 (약력 전부 `[TODO]`) |
-| Research 목록 + 상세 ×6 | 1 | 초안 | 초안 | 초안 | Q7 (대표 결과·그림) |
+| Research (한 페이지, 6개 분야) | 1 | 초안 | 초안 | 초안 | Q7(그림 선정·요약 글 확인, 질산화 분야 그림 허가) |
 | Facility | 1 | 초안 | 초안 | 초안 | Q3 (14종 draft, 현재 보유·운용 여부 확인) |
 | Publications | 1 | 초안 | – | 초안 | 191편 반영(Q8 닫힘). IF 는 JCR 2025 로 확정, keywords 초안은 사용자 확인 대기 |
 | Members | 1 | 초안 | 초안 | 초안 | Q15(현재 구성원 명단 확인·사진). 졸업생 44명(사진 43장)·박사후연구원 1명 draft(2026-12-16) |
@@ -562,3 +579,4 @@ source: 기존 사이트 2026-11 (목록만 참고, 문장은 자체 작성)
 - 2026-12-16 rev.29: 임재민 영문 철자 정정(사용자 확인). 엑셀의 `Jae Min Lee` 는 오타이고 옛 사이트 표기 `Jae Min Lim` 이 맞음. `Lee-jaemin.md`·`Lee-jaemin.webp` 를 `Lim-jaemin` 으로 이름을 바꾸고 `id`·`name_en`·`photo`·`source` 수정. build·check 통과.
 - 2026-12-16 rev.30: 구성원 `aliases` 를 논문 저자 표기와 대조해 생성(사용자 요청, D34 ⑤). 졸업생 44명과 현재 구성원 5명(PI 제외 49명)의 `aliases` 갱신. 구성원(PI 제외)으로 굵게 표시되는 저자 표기는 269개(연도별·저널별 두 보기를 함께 그리는 화면 기준 920개, PI 제외 전 기준값 447개). 기존 `Park SH`(박서현)는 본인 이름이 논문에 없고 다른 사람 논문 9편과 겹쳐 `Park, Seohyeon` 으로 교체, `Oh JW`(오재원)는 본인 이름 17건 대 겹침 1건이라 유지. `Lee, Jeong Hwa` 는 이정화(Jung Hwa Lee)의 로마자 변형으로 추가(논문 10편이 재학 기간과 일치). 같은 이니셜을 쓰는 다른 저자가 있는 졸업생(예: Kim HS, Jung JH, Jung JW)은 이니셜 별칭 없음. bib 에서 이름을 찾지 못한 5명(허재영, 전유진, 오지은, 서민경, Pham Thu Huyen)은 이름 전체 별칭만 넣음. build·check 통과. `docs/MAINTAINING.md` 3.2 갱신.
 - 2026-12-18 rev.31: 졸업생 카드 정리(사용자 요청, D34 ③). 카드의 "Alumni" 라벨을 없애고(`MemberCard.astro`), 최종 학위 한 줄이던 `degree` 를 연구실에서 한 과정을 모두 적는 `programs` 목록(`ms`·`phd`·`postdoc`·`research_professor`, `src/content.config.ts`)으로 대체. 엑셀 학력 줄에서 학사와 다른 학교 과정을 빼고 졸업생 44명 파일 갱신(`[ms]` 23명, `[ms, phd]` 12명, `[phd]` 6명, `[postdoc]` 2명, `[research_professor]` 1명). 다른 학교 과정을 뺀 사람: 한빛나라·김효선(건국대 생명공학과 석사), 허재영(서울대 박사), 이재원(오사카대 석·박사). 카드 표시는 3행 "M.S. · Ph.D. 2019"(국문 "석사 · 박사"), 4행 "Now: …". i18n `members.program.*` 추가, `members.role.alumni` 삭제. `docs/MAINTAINING.md` 3.2 갱신. 개발 서버는 스키마를 바꾼 뒤 `.astro/data-store.json` 캐시가 옛 모양으로 남아 과정이 비어 보일 수 있어 그 파일을 지우고 다시 띄우면 됨(빌드와 배포는 영향 없음).
+- 2026-12-31 rev.32: Research 를 한 페이지로(D35, 사용자 요청). 분야별 상세 페이지 12개(en·ko)를 없애고(`ResearchDetailView.astro` 삭제, `routes.ts`·`RouteView.astro`·`[...path].astro` 정리, 35 → 23페이지) Research 페이지에 분야마다 요약 글과 그림만 표시(`ResearchArea.astro` 신설, `ResearchIndexView.astro`). 그림은 논문 목록의 연구실 논문 가운데 CC BY 4.0 논문에서 가져옴: 분야 키워드가 있는 98편의 라이선스를 Europe PMC 로 조회하고 PMC 전문의 `<license>` 로 다시 확인한 뒤, 출판사 사이트의 그림 파일을 받아 폭 1600px WebP 로 변환(자르지 않음, §5.3 표). 질산화 단백질 분야는 재사용 가능한 논문이 없어 자체 모식도 + `[TODO]`. 요약 글은 기존 사이트 덤프의 연구 소개와 그림 논문의 초록을 바탕으로 새로 씀(en·ko 12개 파일, draft). `Figure.astro`: 출처(DOI)·라이선스 링크, 큰 그림 열기(`zoom`), 캡션 합자 끔("(c)" 가 © 로 보이던 문제). 스키마: 그림에 `doi`·`license_url` 추가, `workflow` 삭제(`research-common-workflow-01.svg` 삭제). 홈 연구 행과 논문 목록의 분야 링크는 `/research#<slug>` 로. i18n `research.*` 정리(상세용 문구 9개 삭제), `figure.open_full` 추가. `check.mjs`: 논문 그림 `doi`·`license_url` 권장 경고, `figures` 가 빈 분야 경고. `background.yml`: `dots-wave.svg` 를 Research 페이지에서 뺌(요약 글과 겹침). build 23페이지·check·pubs:check 통과, `[TODO]` 107 → 85건. §3 D5·D35, §4, §5.1~§5.3, §5.5, §6, §9, Q7, §13, `docs/MAINTAINING.md` 3.4 갱신.

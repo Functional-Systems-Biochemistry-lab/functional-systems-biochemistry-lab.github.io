@@ -1,10 +1,11 @@
 ---
-// Research 목록 (§5.3): 6개 카드, 사용자 지정 순서
+// Research (§5.3, D35): 한 페이지에 6개 분야. 분야마다 요약 글과 그림(논문 그림이면 출처·라이선스). 상세 페이지는 없습니다.
 import Base from '../layouts/Base.astro';
-import ResearchCard from '../components/ResearchCard.astro';
+import ResearchArea from '../components/ResearchArea.astro';
 import type { Locale } from '../i18n/config';
 import { useTranslations } from '../lib/i18n';
 import { getResearch } from '../lib/content';
+import { loadPublications } from '../lib/publications';
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const research = await getResearch(locale);
+// 분야별 관련 논문 수(bib keywords) — 논문 목록의 분야 필터로 가는 링크에 표시
+const { publications } = loadPublications(research.map((r) => r.data.slug));
+const pubCount = (slug: string) => publications.filter((p) => p.tags.includes(slug)).length;
 ---
 
 <Base locale={locale} title={t('research.title')} description={t('research.intro')}>
@@ -22,9 +26,7 @@ const research = await getResearch(locale);
   </div>
   <section class="section">
     <div class="container">
-      <div class="research-list">
-        {research.map((entry) => <ResearchCard entry={entry} locale={locale} headingLevel={2} />)}
-      </div>
+      {research.map((entry) => <ResearchArea entry={entry} locale={locale} pubCount={pubCount(entry.data.slug)} />)}
     </div>
   </section>
 </Base>

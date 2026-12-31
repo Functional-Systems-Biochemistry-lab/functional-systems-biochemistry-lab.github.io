@@ -68,17 +68,8 @@
   "research": {
     "label": "연구",
     "title": "연구 분야",
-    "intro": "질량분석을 바탕으로 한 여섯 분야입니다. 분야별로 배경, 접근 방법, 관련 논문을 소개합니다.",
-    "area_of": "{total}개 분야 중 {n}번째",
-    "background": "배경",
-    "approach": "접근 방법",
-    "results": "대표 결과",
+    "intro": "질량분석을 바탕으로 한 여섯 분야입니다. 분야마다 짧은 요약과 그림을 소개합니다.",
     "related_pubs": "관련 논문",
-    "all_pubs": "논문 전체 보기",
-    "no_pubs": "논문 목록이 추가되면 이 분야의 관련 논문이 여기에 표시됩니다.",
-    "prev_area": "이전 분야",
-    "next_area": "다음 분야",
-    "back": "연구 분야 전체",
     "short": {
       "biomarker-discovery": "바이오마커",
       "imaging-ms": "이미징 MS",
@@ -94,7 +85,8 @@
       "cc-by": "CC BY",
       "permission": "허가 받아 사용",
       "oa": "오픈액세스"
-    }
+    },
+    "open_full": "큰 그림 열기(새 탭)"
   },
   "notfound": {
     "title": "페이지를 찾을 수 없습니다",

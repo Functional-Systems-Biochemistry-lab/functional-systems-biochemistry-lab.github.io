@@ -68,17 +68,8 @@
   "research": {
     "label": "Research",
     "title": "Research areas",
-    "intro": "Six areas, all built on mass spectrometry. Each page gives the background, our approach, and related publications.",
-    "area_of": "Area {n} of {total}",
-    "background": "Background",
-    "approach": "Approach",
-    "results": "Representative results",
+    "intro": "Six areas, all built on mass spectrometry. Each comes with a short summary and a figure.",
     "related_pubs": "Related publications",
-    "all_pubs": "All publications",
-    "no_pubs": "Publications for this area will be listed here once the publication list is added.",
-    "prev_area": "Previous area",
-    "next_area": "Next area",
-    "back": "All research areas",
     "short": {
       "biomarker-discovery": "Biomarkers",
       "imaging-ms": "Imaging MS",
@@ -94,7 +85,8 @@
       "cc-by": "CC BY",
       "permission": "Used with permission",
       "oa": "Open access"
-    }
+    },
+    "open_full": "Open full-size image (new tab)"
   },
   "notfound": {
     "title": "Page not found",

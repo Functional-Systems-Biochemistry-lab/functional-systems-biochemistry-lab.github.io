@@ -80,7 +80,7 @@ const authors = p.authors.map((a) => ({ name: a.display, member: isMemberAuthor(
       p.tags.length > 0 && (
         <span class="pub__tags">
           {p.tags.map((s) => (
-            <a class="tag" href={href(locale, `/research/${s}`)}>
+            <a class="tag" href={`${href(locale, '/research')}#${s}`}>
               {t(`research.short.${s}`)}
             </a>
           ))}

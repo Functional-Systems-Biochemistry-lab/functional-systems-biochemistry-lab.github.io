@@ -96,7 +96,7 @@ function load(): Raw {
 
 const config = load();
 
-/** 페이지 이름: 언어 접두어를 뺀 경로의 첫 마디. "/" → home, "/research/ptm" → research */
+/** 페이지 이름: 언어 접두어를 뺀 경로의 첫 마디. "/" → home, "/ko/research" → research */
 export function pageKeyOf(pathNoLocale: string): string {
   return pathNoLocale.split('/').filter(Boolean)[0]?.toLowerCase() ?? 'home';
 }

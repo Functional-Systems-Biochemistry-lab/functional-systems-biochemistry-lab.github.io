@@ -6,25 +6,16 @@ summary: Identifying proteins modified by reactive nitrogen species, such as tyr
 tags: [nitroproteomics]
 cover: research/research-nitroproteomics-01.svg
 cover_alt: "Schematic: a protein chain with nitro groups attached to tyrosine residues."
-workflow:
-  src: research/research-common-workflow-01.svg
-  alt: "Four steps from left to right: sample, sample preparation, LC-MS/MS measurement, data analysis."
-  caption: "General mass spectrometry workflow. Illustration only."
-  credit: "FSB Lab, schematic placeholder (2026)"
-  license: own
-figures: []
+figures:
+  - src: research/research-nitroproteomics-01.svg
+    alt: "Schematic: a protein chain with nitro groups attached to tyrosine residues."
+    caption: "Tyrosine nitration, schematic. Illustration only."
+    credit: "FSB Lab schematic (2026)"
+    license: own
 status: draft
-source: "일반 정의 수준 초안(R4). 연구실 고유 성과·수치는 [TODO] — 사용자 자료 대기(Q7)"
+source: "요약: 기존 사이트 덤프 2026-11-30(research/nitration.htm)의 요지를 다시 씀. 농축 방법은 같은 페이지와 논문 목록의 Kim et al., Anal Chem 2011(doi:10.1021/ac102080d)에 근거. 그림: 연구실 자체 모식도(placeholder) — 이 분야는 오픈액세스 논문이 없어 논문 그림을 쓰려면 출판사 허가 필요(Q7). 사용자 요청(2026-12-31), 교수님 확인 전"
 ---
 
-## Background
+Tyrosine nitration adds a nitro group to the phenol ring of tyrosine. It occurs when reactive nitrogen species such as peroxynitrite form under oxidative stress, and it has been linked to neurodegenerative disease, inflammation, and aging. Nitrated proteins are present in very small amounts, so they must be selectively enriched before mass spectrometry can identify the modified sites. The lab developed an enrichment method based on fluorinated carbon tags (Kim et al., Anal Chem 2011).
 
-Reactive nitrogen species form when nitric oxide reacts with superoxide, and they can modify proteins. A well-known example is the nitration of tyrosine residues. Such modifications accumulate under oxidative and nitrosative stress and have been linked to inflammation, neurodegeneration, and cardiovascular disease. Nitroproteomics asks which proteins are modified, at which sites, and whether the modification changes protein function.
-
-## Approach
-
-Nitrated proteins or peptides are enriched, for example with antibodies or chemical derivatization, and analyzed by LC-MS/MS. The characteristic mass shift of the nitro group allows the modified residue to be assigned from the fragmentation spectrum.
-
-## Representative results
-
-[TODO: Representative results for this area — figure(s) and a short description from the lab (Q7)]
+[TODO: figure from a lab paper. No open-access paper in this area, so the publisher's permission is needed (Q7)]

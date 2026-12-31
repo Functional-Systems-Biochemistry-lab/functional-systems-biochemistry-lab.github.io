@@ -1,6 +1,8 @@
 ---
 // 그림 + 캡션(credit·license 필수, R6)
-import { Image } from 'astro:assets';
+// 논문 그림: doi 가 있으면 출처(credit)를 논문으로 연결하고, license_url 이 있으면 라이선스 이름을 그 주소로 연결합니다(예: CC BY 4.0).
+// zoom: 그림을 누르면 큰 그림(원본 크기)을 새 탭으로 엽니다 — 작은 글자가 많은 논문 그림용 (D35).
+import { Image, getImage } from 'astro:assets';
 import type { Locale } from '../i18n/config';
 import { useTranslations } from '../lib/i18n';
 import { resolveAsset, responsive } from '../lib/assets';
@@ -11,6 +13,8 @@ interface FigureData {
   caption?: string;
   credit: string;
   license: 'own' | 'cc-by' | 'permission' | 'oa';
+  license_url?: string;
+  doi?: string;
 }
 
 interface Props {
@@ -18,26 +22,55 @@ interface Props {
   locale: Locale;
   loading?: 'lazy' | 'eager';
   sizes?: string;
+  zoom?: boolean;
 }
-const { figure, locale, loading = 'lazy', sizes = '(max-width: 760px) 100vw, 720px' } = Astro.props;
+const { figure, locale, loading = 'lazy', sizes = '(max-width: 760px) 100vw, 720px', zoom = false } = Astro.props;
 const t = useTranslations(locale);
 const img = resolveAsset(figure.src);
-const licenseLabel = t(`figure.license.${figure.license}`);
+const full = zoom && img && img.format !== 'svg' ? await getImage({ src: img }) : undefined;
+// 라이선스 이름: i18n 이름 + 주소에서 읽은 버전. 예: https://creativecommons.org/licenses/by/4.0/ → "CC BY 4.0"
+const version = figure.license_url?.match(/\/licenses\/[a-z-]+\/(\d+(?:\.\d+)?)/)?.[1];
+const baseLabel = t(`figure.license.${figure.license}`);
+const licenseLabel = baseLabel && version ? `${baseLabel} ${version}` : baseLabel;
+const sourceUrl = figure.doi ? `https://doi.org/${figure.doi}` : undefined;
 ---
 
 <figure class="figure">
   {
-    img ? (
-      <Image src={img} alt={figure.alt} {...responsive(img, [480, 800, 1200, 1600], sizes)} loading={loading} />
-    ) : (
+    !img ? (
       <div class="figure__missing mono">Missing image: {figure.src}</div>
+    ) : full ? (
+      <a class="figure__zoom" href={full.src} target="_blank" rel="noopener">
+        <Image src={img} alt={figure.alt} {...responsive(img, [480, 800, 1200, 1600], sizes)} loading={loading} />
+        <span class="visually-hidden">{t('figure.open_full')}</span>
+      </a>
+    ) : (
+      <Image src={img} alt={figure.alt} {...responsive(img, [480, 800, 1200, 1600], sizes)} loading={loading} />
     )
   }
   <figcaption>
     {figure.caption && <span class="figure__caption">{figure.caption}</span>}
     <span class="figure__credit">
-      {figure.credit}
-      {licenseLabel && ` · ${licenseLabel}`}
+      {
+        sourceUrl ? (
+          <a href={sourceUrl} rel="noopener">
+            {figure.credit}
+          </a>
+        ) : (
+          figure.credit
+        )
+      }
+      {licenseLabel && ' · '}
+      {
+        licenseLabel &&
+          (figure.license_url ? (
+            <a href={figure.license_url} rel="noopener license">
+              {licenseLabel}
+            </a>
+          ) : (
+            licenseLabel
+          ))
+      }
     </span>
   </figcaption>
 </figure>
@@ -51,6 +84,10 @@ const licenseLabel = t(`figure.license.${figure.license}`);
     width: 100%;
     height: auto;
     display: block;
+  }
+  .figure__zoom {
+    display: block;
+    cursor: zoom-in;
   }
   .figure__missing {
     padding: 48px 24px;
@@ -67,11 +104,19 @@ const licenseLabel = t(`figure.license.${figure.license}`);
     display: flex;
     flex-wrap: wrap;
     gap: 4px 12px;
+    /* 패널 표시 "(c)" 가 글꼴 합자 때문에 © 로 바뀌어 보이지 않게 */
+    font-variant-ligatures: none;
   }
   .figure__credit {
     font-family: var(--font-mono);
     font-size: var(--fs-label);
     color: var(--muted-2);
     letter-spacing: 0.02em;
+  }
+  .figure__credit a {
+    color: inherit;
+  }
+  .figure__credit a:hover {
+    color: var(--accent);
   }
 </style>

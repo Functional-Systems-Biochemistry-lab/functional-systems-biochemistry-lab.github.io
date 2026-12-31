@@ -117,10 +117,11 @@ pictures:
     offset: -12
     opacity: 0.6
 
+  # research 는 뺌: 왼쪽 요약 글과 겹쳐 읽기 어려움 (D35, D26 ①)
   - file: dots-wave.svg
     credit: FSB Lab 제작 (생성 그림)
     license: own
-    pages: [faculty, research, facility, publications, members, join, contact, news, gallery]
+    pages: [faculty, facility, publications, members, join, contact, news, gallery]
     size: 46
     offset: -8
     opacity: 0.4

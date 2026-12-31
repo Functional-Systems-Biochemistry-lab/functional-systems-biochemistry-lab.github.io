@@ -5,7 +5,6 @@ import type { RouteKind } from '../lib/routes';
 import HomeView from './HomeView.astro';
 import FacultyView from './FacultyView.astro';
 import ResearchIndexView from './ResearchIndexView.astro';
-import ResearchDetailView from './ResearchDetailView.astro';
 import FacilityView from './FacilityView.astro';
 import PublicationsView from './PublicationsView.astro';
 import MembersView from './MembersView.astro';
@@ -18,15 +17,13 @@ import GalleryView from './GalleryView.astro';
 interface Props {
   locale: Locale;
   kind: RouteKind;
-  slug?: string;
 }
-const { locale, kind, slug } = Astro.props;
+const { locale, kind } = Astro.props;
 ---
 
 {kind === 'home' && <HomeView locale={locale} />}
 {kind === 'faculty' && <FacultyView locale={locale} />}
 {kind === 'research' && <ResearchIndexView locale={locale} />}
-{kind === 'research-detail' && slug && <ResearchDetailView locale={locale} slug={slug} />}
 {kind === 'facility' && <FacilityView locale={locale} />}
 {kind === 'publications' && <PublicationsView locale={locale} />}
 {kind === 'members' && <MembersView locale={locale} />}
